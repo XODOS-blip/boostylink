@@ -23,12 +23,12 @@ input[type=checkbox]{width:auto;margin:0 6px 0 0}.mu{color:var(--mu);font-size:1
 <body><div class="w" id="app"></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,updateProfile}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,query,where,orderBy,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCLCl9RYU81vYe6TU2FjHPJgdzN5Dt71U4",authDomain:"arriba-mods-studio.firebaseapp.com",projectId:"arriba-mods-studio",storageBucket:"arriba-mods-studio.firebasestorage.app",messagingSenderId:"476594199521",appId:"1:476594199521:web:d201fb0427e9e87b96d0a0"});
-const auth=getAuth(app),db=getFirestore(app),OWNER='PqNpaALNiyVqtoavu7yVdKQjZ5L2';
+const auth=getAuth(app),db=getFirestore(app),OWNER='PqNpaALNiyVqtoavu7yVdKQjZ5L2';let pendName='';
 const BADGE='<svg class="bd" width="18" height="18" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1l2.6 2 3.2-.2 1.1 3 2.7 1.8-1 3.1 1 3.1-2.7 1.8-1.1 3-3.2-.2L12 23l-2.6-2-3.2.2-1.1-3L2.4 16.4l1-3.1-1-3.1 2.7-1.8 1.1-3 3.2.2z"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const PERMS=[['ban','Bloquear cuentas'],['msg','Enviar mensajes'],['forms','Revisar formularios'],['verify','Dar verificado'],['post','Publicar']];
+const PERMS=[['ban','Bloquear cuentas'],['msg','Enviar mensajes'],['forms','Revisar formularios'],['verify','Dar verificado'],['post','Publicar'],['pwd','Enviar cambio de contraseña']];
 const allP=()=>Object.fromEntries(PERMS.map(p=>[p[0],true]));
 let S={me:null,users:[],posts:[],reqs:[],msgs:[],ready:false},view='dash',tab='users',act=null,photo=null,err='',key='',subs=[],lsub=[];
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -39,7 +39,7 @@ const R=h=>document.getElementById('app').innerHTML=h;
 const snap=(q,k,sort)=>onSnapshot(q,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(sort)S[k].sort(sort);draw()},e=>console.log(e));
 onAuthStateChanged(auth,async u=>{subs.forEach(f=>f());lsub.forEach(f=>f());subs=[];lsub=[];key='';S.me=null;
  if(!u){S.ready=true;subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));return draw()}
- const r=doc(db,'users',u.uid);try{if(!(await getDoc(r)).exists())await setDoc(r,{name:u.displayName||'Usuario',email:u.email||'',photo:u.photoURL||'',bio:'',links:[],verified:u.uid==OWNER,role:u.uid==OWNER?'admin':'user',banned:false,banMsg:'',at:Date.now()})}catch(e){err='Error: '+e.message}
+ const r=doc(db,'users',u.uid);try{if(!(await getDoc(r)).exists())await setDoc(r,{name:u.displayName||pendName||'Usuario',email:u.email||'',photo:u.photoURL||'',bio:'',links:[],verified:u.uid==OWNER,role:u.uid==OWNER?'admin':'user',banned:false,banMsg:'',at:Date.now()})}catch(e){err='Error: '+e.message}
  subs.push(onSnapshot(r,s=>{S.me={id:u.uid,...s.data()};S.ready=true;lists();draw()}));
  subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));
  subs.push(snap(query(collection(db,'messages'),where('to','==',u.uid)),'msgs',(a,b)=>b.at-a.at))});
@@ -49,7 +49,7 @@ function lists(){const m=S.me,k=m.role+JSON.stringify(m.perms||{});if(k==key)ret
 function draw(){if(!S.ready)return R('<p class="mu">Cargando…</p>');const m=S.me;
  let h='<div class="nav"><b style="font-size:20px">🚀 Boostylink</b>'+(m?'<button class="b g s" onclick="out()">Salir</button>':'')+'</div>';
  if(m&&m.banned)return R(h+`<div class="c ban"><h1>🚫 Cuenta bloqueada</h1><p>${esc(m.banMsg)||'Tu cuenta fue bloqueada por no cumplir las normas.'}</p></div>`);
- if(!m)return R(h+'<div class="c"><h1>Todos tus enlaces en una sola página</h1><p class="mu">Crea tu perfil, comparte tus redes y crece.</p><button class="b" onclick="login()">Continuar con Google</button><p style="color:var(--rd)">'+esc(err)+'</p></div><h2>Novedades</h2>'+feed());
+ if(!m)return R(h+'<div class="c"><h1>Todos tus enlaces en una sola página</h1><p class="mu">Crea tu perfil, comparte tus redes y crece.</p><button class="b" onclick="login()">Continuar con Google</button><h2>O con correo</h2><input id="ln" placeholder="Nombre (solo al crear cuenta)"><input id="le" type="email" placeholder="Correo"><input id="lp" type="password" placeholder="Contraseña (mín. 6)"><button class="b" onclick="elog()">Entrar</button><button class="b g" onclick="ereg()">Crear cuenta</button><button class="b g s" onclick="forgot()">Olvidé mi contraseña</button><p style="color:var(--rd)">'+esc(err)+'</p></div><h2>Novedades</h2>'+feed());
  const T=[['dash','Mi página'],['feed','Novedades']];if(isSt())T.push(['admin',A()?'Panel admin':'Panel trabajador']);
  h+='<div class="tabs">'+T.map(x=>`<button class="b ${view==x[0]?'':'g'} s" onclick="go('${x[0]}')">${x[1]}</button>`).join('')+'</div>';
  R(h+(view=='admin'&&isSt()?panel():view=='feed'?feed():dash()))}
@@ -64,6 +64,7 @@ function panel(){const T=[['users','Usuarios']];if(can('forms'))T.push(['forms',
   if(can('ban'))x+=u.banned?`<button class="b g s" onclick="unban('${u.id}')">Desbloquear</button>`:`<button class="b r s" onclick="ask('${u.id}','ban')">Bloquear</button>`;
   if(can('msg'))x+=`<button class="b g s" onclick="ask('${u.id}','msg')">Mensaje</button>`;
   if(can('verify'))x+=`<button class="b g s" onclick="tv('${u.id}')">${u.verified?'Quitar ✓':'Verificar'}</button>`;
+  if(can('pwd')&&u.id!='claude'&&u.email)x+=`<button class="b g s" onclick="pwr('${u.id}')">Cambiar contraseña</button>`;
   if(A())x+=`<button class="b g s" onclick="du('${u.id}')">Borrar</button>`}
   return `<div class="u"><div class="row">${av(u)}<div class="f1"><b>${nm(u)}</b>${u.banned?'<span class="tag">Bloqueado</span>':''}<div class="mu">${esc(u.email)}</div></div></div>${x}</div>`}).join('')+'</div>'}
  if(tab=='forms')h+='<div class="c"><h2>Formularios de verificación</h2>'+(S.reqs.length?S.reqs.slice().sort((a,b)=>b.at-a.at).map(r=>`<div class="u"><b>${esc(r.name)}</b> · ${esc(r.email)} <span class="tag">${{pending:'Pendiente',ok:'Aprobado',no:'Rechazado'}[r.st]}</span><p>${esc(r.info)}</p><img class="ph" src="${r.photo}">${r.st=='pending'?`<br><button class="b s" onclick="rv('${r.id}',1)">Aprobar</button><button class="b g s" onclick="rv('${r.id}',0)">Rechazar</button>`:''}</div>`).join(''):'<p class="mu">No hay formularios.</p>')+'</div>';
@@ -74,6 +75,10 @@ function panel(){const T=[['users','Usuarios']];if(can('forms'))T.push(['forms',
 function actBox(){if(!act)return'';const u=S.users.find(x=>x.id==act.id)||{};return `<div class="c"><h2>${act.t=='ban'?'Bloquear a ':'Mensaje para '}${esc(u.name)}</h2><textarea id="am" rows="3" placeholder="${act.t=='ban'?'Motivo: lo verá el usuario al entrar':'Escribe el mensaje'}"></textarea><button class="b ${act.t=='ban'?'r':''}" onclick="doAct()">${act.t=='ban'?'Bloquear cuenta':'Enviar mensaje'}</button><button class="b g" onclick="act=null;draw()">Cancelar</button></div>`}
 const run=async f=>{try{err='';await f()}catch(e){err=e.message;alert('Error: '+e.message)}};
 const W={go:v=>{view=v;act=null;err='';draw()},login:()=>run(()=>signInWithPopup(auth,new GoogleAuthProvider())),out:()=>signOut(auth),
+ elog:()=>run(()=>signInWithEmailAndPassword(auth,le.value.trim(),lp.value)),
+ ereg:()=>{const n=ln.value.trim(),e=le.value.trim();if(!n||e.indexOf('@')<1||lp.value.length<6){err='Escribe nombre, correo y contraseña de 6+ caracteres';return draw()}pendName=n;run(async()=>{const c=await createUserWithEmailAndPassword(auth,e,lp.value);await updateProfile(c.user,{displayName:n})})},
+ forgot:()=>run(async()=>{const e=le.value.trim();if(e.indexOf('@')<1)return alert('Escribe tu correo arriba');await sendPasswordResetEmail(auth,e);alert('Te enviamos un correo para cambiar tu contraseña')}),
+ pwr:id=>run(async()=>{const u=S.users.find(x=>x.id==id);await sendPasswordResetEmail(auth,u.email);alert('Correo de cambio de contraseña enviado a '+u.email)}),
  sp:()=>run(()=>updateDoc(doc(db,'users',S.me.id),{name:document.getElementById('pn').value||S.me.name,bio:document.getElementById('pb').value})),
  al:()=>{const t=lt.value.trim(),u=lu.value.trim();if(!t||!/^https?:\/\//.test(u))return;run(()=>updateDoc(doc(db,'users',S.me.id),{links:[...(S.me.links||[]),{t,u}]}))},
  dl:i=>run(()=>updateDoc(doc(db,'users',S.me.id),{links:S.me.links.filter((_,j)=>j!=i)})),
