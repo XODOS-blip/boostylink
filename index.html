@@ -103,6 +103,23 @@ input::placeholder,textarea::placeholder{color:#8298b5}
   .row{align-items:flex-start}
 }
 
+
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.home-tile{
+  min-height:158px;text-align:left;padding:18px;border-radius:17px;
+  border:1px solid rgba(0,153,255,.48);color:#f4f8ff;cursor:pointer;
+  background:linear-gradient(145deg,rgba(8,34,70,.96),rgba(3,13,31,.98));
+  box-shadow:0 8px 26px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04);
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.home-tile:hover{transform:translateY(-3px);border-color:#20baff;box-shadow:0 12px 30px rgba(0,126,255,.2)}
+.tile-icon{font-size:27px;filter:drop-shadow(0 0 9px rgba(0,174,255,.6))}
+.tile-title{font-size:17px;font-weight:800}
+.tile-desc{font-size:13px;color:#a9bad3}
+.tile-arrow{font-size:12px;font-weight:700;color:#48c7ff;margin-top:auto}
+@media(max-width:520px){.home-grid{grid-template-columns:1fr}.home-tile{min-height:125px}}
+
 </style>
 </head>
 <body><div class="w" id="app"></div>
@@ -142,10 +159,41 @@ function draw(){if(!S.ready)return R('<p class="mu">Cargando…</p>');const m=S.
  if(mn)h+='<div class="dr">'+T.map(x=>`<button class="b ${view==x[0]?'':'g'}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')+'</div>';if(isSt()&&S.ads&&S.ads.length)h+=S.ads.slice(0,3).map(a=>`<div class="ad"><b>Anuncio del jefe</b><div>${esc(a.text)}</div><div class="mu">${new Date(a.at).toLocaleDateString()}</div></div>`).join('');
  R(h+(view=='admin'&&isSt()?panel():view=='srv'?srvView():view=='scr'?scrView():view=='feed'?feed():dash()))}
 function feed(){return S.posts.length?S.posts.map(p=>`<div class="c"><b>${esc(p.byName)}${BADGE}</b><span class="tag">${p.byRole=='admin'?'Jefe':'Trabajador'}</span><div class="mu">${new Date(p.at).toLocaleDateString('es')}</div><p>${esc(p.text)}</p></div>`).join(''):'<div class="c mu">Aún no hay publicaciones.</div>'}
-function dash(){const m=S.me,mine=S.reqs.filter(r=>r.uid==m.id).sort((a,b)=>a.at-b.at).pop();
- const inbox=S.msgs.length?`<div class="c"><h2> Mensajes (${S.msgs.length})</h2>${S.msgs.map(x=>`<div class="u"><b>${esc(x.from)}</b> <span class="mu">${new Date(x.at).toLocaleString('es')}</span><br>${esc(x.text)}</div>`).join('')}</div>`:'';
- const form=m.verified?'':`<div class="c"><h2>Solicitar verificación</h2>${mine&&mine.st=='pending'?'<p class="mu">Tu solicitud está en revisión.</p>':`${mine&&mine.st=='no'?'<p style="color:var(--rd)">Tu última solicitud fue rechazada.</p>':''}<input id="fe" type="email" placeholder="Tu correo" value="${esc(m.email)}"><textarea id="fi" rows="3" placeholder="Información: quién eres, tus redes, código si te lo dieron"></textarea><input type="file" accept="image/*" onchange="pick(this)"><button class="b" onclick="sendReq()">Enviar formulario</button><p style="color:var(--rd)">${esc(err)}</p>`}</div>`;
- return inbox+`<div class="c"><h2>Editar perfil</h2><input id="pn" value="${esc(m.name)}"><textarea id="pb" rows="2" placeholder="Tu bio">${esc(m.bio)}</textarea><button class="b" onclick="sp()">Guardar</button></div>${form}<div class="c"><h2>Mis enlaces</h2>${(m.links||[]).map((k,i)=>`<div class="u row"><div class="f1"><b>${esc(k.t)}</b><div class="mu">${esc(k.u)}</div></div><button class="b g s" onclick="dl(${i})">Borrar</button></div>`).join('')}<input id="lt" placeholder="Título (ej. Instagram)"><input id="lu" placeholder="https://..."><button class="b" onclick="al()">Añadir enlace</button></div><div class="c" style="text-align:center">${av(m).replace('class="av"','class="av" style="margin:0 auto 8px;width:64px;height:64px"')}<h2>${nm(m)}</h2><p class="mu">${esc(m.bio)}</p>${(m.links||[]).map(k=>`<a class="lk" href="${esc(k.u)}" target="_blank" rel="noopener">${esc(k.t)}</a>`).join('')}</div>`}
+function dash(){
+  const cards=[
+    ['profile','👤','Mi perfil','Edita tu nombre y presentación'],
+    ['verify','✓','Verificación','Envía o consulta tu solicitud'],
+    ['links','🔗','Mis enlaces','Organiza tus redes y enlaces'],
+    ['inbox','✉','Mensajes','Consulta tus mensajes recibidos'],
+    ['public','🌐','Vista pública','Mira cómo aparece tu perfil']
+  ];
+  return `<section class="c" style="background:linear-gradient(120deg,rgba(0,111,255,.22),rgba(0,18,43,.94))">
+    <div class="mu" style="letter-spacing:.14em;text-transform:uppercase">Panel personal</div>
+    <h1>Bienvenido, ${esc(S.me.name)}</h1>
+    <p class="mu">Selecciona una sección para continuar. Cada apartado se abre en su propia pantalla.</p>
+  </section>
+  <div class="home-grid">${cards.map(x=>`<button class="home-tile" onclick="go('${x[0]}')"><span class="tile-icon">${x[1]}</span><span class="tile-title">${x[2]}</span><span class="tile-desc">${x[3]}</span><span class="tile-arrow">Abrir sección →</span></button>`).join('')}</div>`;
+}
+function profileView(){
+  const m=S.me;
+  return `<div class="c"><button class="b g s" onclick="go('dash')">← Volver al panel</button><h1>Mi perfil</h1><p class="mu">Actualiza la información que aparece en tu cuenta.</p><label>Nombre</label><input id="pn" value="${esc(m.name)}"><label>Descripción</label><textarea id="pb" rows="4" placeholder="Cuéntanos algo sobre ti">${esc(m.bio)}</textarea><button class="b" onclick="sp()">Guardar cambios</button></div>`;
+}
+function verifyView(){
+  const m=S.me,mine=S.reqs.filter(r=>r.uid==m.id).sort((a,b)=>a.at-b.at).pop();
+  if(m.verified)return `<div class="c"><button class="b g s" onclick="go('dash')">← Volver al panel</button><h1>Verificación</h1><p>Tu cuenta ya está verificada ${BADGE}</p></div>`;
+  return `<div class="c"><button class="b g s" onclick="go('dash')">← Volver al panel</button><h1>Solicitar verificación</h1>${mine&&mine.st=='pending'?'<p class="mu">Tu solicitud está en revisión.</p>':`${mine&&mine.st=='no'?'<p style="color:#ff6685">Tu última solicitud fue rechazada. Puedes enviar otra.</p>':''}<label>Correo electrónico</label><input id="fe" type="email" placeholder="Tu correo" value="${esc(m.email)}"><label>Información</label><textarea id="fi" rows="4" placeholder="Información: quién eres, tus redes, código si te lo dieron"></textarea><label>Imagen de comprobación</label><input type="file" accept="image/*" onchange="pick(this)"><button class="b" onclick="sendReq()">Enviar formulario</button><p style="color:var(--rd)">${esc(err)}</p>`}</div>`;
+}
+function linksView(){
+  const links=S.me.links||[];
+  return `<div class="c"><button class="b g s" onclick="go('dash')">← Volver al panel</button><h1>Mis enlaces</h1><p class="mu">Añade tus redes o páginas favoritas.</p>${links.map((k,i)=>`<div class="u row"><div class="f1"><b>${esc(k.t)}</b><div class="mu">${esc(k.u)}</div></div><button class="b r s" onclick="dl(${i})">Borrar</button></div>`).join('')||'<p class="mu">Todavía no has añadido enlaces.</p>'}<label>Nombre del enlace</label><input id="lt" placeholder="Ej. Instagram"><label>Dirección web</label><input id="lu" placeholder="https://..."><button class="b" onclick="al()">Añadir enlace</button></div>`;
+}
+function inboxView(){
+  return `<div class="c"><button class="b g s" onclick="go('dash')">← Volver al panel</button><h1>Mensajes</h1>${S.msgs.length?S.msgs.map(x=>`<div class="u"><b>${esc(x.from)}</b><div class="mu">${new Date(x.at).toLocaleString('es')}</div><p>${esc(x.text)}</p></div>`).join(''):'<p class="mu">No tienes mensajes nuevos.</p>'}</div>`;
+}
+function publicView(){
+  const m=S.me;
+  return `<div class="c"><button class="b g s" onclick="go('dash')">← Volver al panel</button><h1>Vista pública</h1><div style="text-align:center;padding:20px 8px">${av(m).replace('class="av"','class="av" style="margin:0 auto 12px;width:76px;height:76px"')}<h2>${nm(m)}</h2><p class="mu">${esc(m.bio)||'Este usuario todavía no ha añadido una descripción.'}</p>${(m.links||[]).map(k=>`<a class="lk" href="${esc(k.u)}" target="_blank" rel="noopener">${esc(k.t)}</a>`).join('')}</div></div>`;
+}
 function panel(){const T=[['users','Usuarios']];if(can('forms'))T.push(['forms','Formularios ('+S.reqs.filter(r=>r.st=='pending').length+')']);if(can('post'))T.push(['posts','Publicar']);if(A()){T.push(['team','Contratar']);T.push(['ads','Anuncios'])}
  let h='<div class="tabs">'+T.map(x=>`<button class="b ${tab==x[0]?'':'g'} s" onclick="setTab('${x[0]}')">${x[1]}</button>`).join('')+'</div>';
  if(tab=='users'){h+=actBox()+`<div class="c"><h2>Usuarios (${S.users.length})</h2>`+S.users.map(u=>{let x='';if(u.id!=S.me.id&&u.role!='admin'){
