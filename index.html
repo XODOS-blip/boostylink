@@ -19,6 +19,90 @@ input[type=checkbox]{width:auto;margin:0 6px 0 0}.mu{color:var(--mu);font-size:1
 .bd{vertical-align:-3px;margin-left:3px}.lk{display:block;text-align:center;padding:12px;margin:8px 0;border-radius:12px;background:var(--ac);color:var(--bg);text-decoration:none;font-weight:600}
 .tag{font-size:11px;background:var(--bd);border-radius:6px;padding:2px 6px;margin-left:6px}.f1{flex:1;min-width:0}.ban{border-color:var(--rd);text-align:center}.ph{max-width:100%;border-radius:10px}
 .c{border-radius:4px;border-color:var(--tx)}.b{border-radius:2px;letter-spacing:.05em;text-transform:uppercase;font-size:13px}h1,h2{text-transform:uppercase;letter-spacing:.04em}input,textarea,select{border-radius:2px;border-color:var(--tx)}.ham{background:none;border:1px solid var(--tx);border-radius:2px;width:42px;height:38px;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}.ham i{display:block;width:20px;height:2px;background:var(--tx)}.dr{border:1px solid var(--tx);margin-bottom:14px;padding:8px}.dr .b{margin:4px 0}.ad{padding:10px 12px;margin-bottom:12px;border:1px solid var(--bd);border-left:4px solid var(--tx)}.sel{width:auto;display:inline-block}
+
+/* BOOSTYLINK — tema futurista azul */
+:root{
+  color-scheme:dark;
+  --bg:#030712;--card:rgba(7,18,39,.92);--tx:#f4f8ff;--mu:#a9bad3;
+  --ac:#078cff;--bd:rgba(0,153,255,.42);--rd:#ff4268;
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(0,105,255,.22),transparent 38%),
+    radial-gradient(ellipse at 90% 28%,rgba(0,210,255,.12),transparent 34%),
+    linear-gradient(145deg,#020611,#06142b 58%,#020611);
+  color:var(--tx);
+}
+.w{max-width:1000px;margin:0 auto;padding:22px}
+.nav{
+  position:sticky;top:8px;z-index:20;
+  padding:13px 16px;margin:0 0 22px;
+  border:1px solid rgba(0,153,255,.48);border-radius:18px;
+  background:rgba(2,9,22,.88);backdrop-filter:blur(16px);
+  box-shadow:0 8px 35px rgba(0,112,255,.15),inset 0 0 22px rgba(0,110,255,.06);
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:43px;height:43px;display:grid;place-items:center;flex:none;
+  border-radius:13px;color:#fff;font-size:27px;font-weight:900;font-style:italic;
+  background:linear-gradient(145deg,#00c8ff,#0757ed);
+  box-shadow:0 0 22px rgba(0,145,255,.65);
+  transform:skew(-7deg);
+}
+.brand-name{
+  font-size:clamp(19px,4vw,26px);font-weight:900;letter-spacing:.035em;
+  line-height:1;background:linear-gradient(90deg,#fff 5%,#77dfff 48%,#168bff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-transform:none;
+}
+.brand-sub{font-size:10px;letter-spacing:.17em;color:#91bde9;text-transform:uppercase;margin-top:5px}
+h1,h2{text-transform:none;letter-spacing:0}
+h1{font-size:clamp(25px,5vw,36px);font-weight:850}
+h2{font-size:19px;font-weight:750}
+.c{
+  border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:16px;
+  background:linear-gradient(145deg,rgba(9,27,56,.96),rgba(3,12,29,.96));
+  box-shadow:0 10px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+}
+.b{
+  border:1px solid rgba(89,190,255,.55);border-radius:12px;
+  background:linear-gradient(100deg,#087cf5,#00a9ed);color:white;
+  padding:12px 17px;font-size:14px;font-weight:750;letter-spacing:0;
+  text-transform:none;box-shadow:0 5px 18px rgba(0,130,255,.22);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.b:hover{filter:brightness(1.14);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,145,255,.32)}
+.b.g{background:rgba(7,23,47,.85);color:#eaf6ff;border:1px solid rgba(0,153,255,.55);box-shadow:none}
+.b.r{background:linear-gradient(100deg,#c51d4b,#f04468);border-color:#ff6a8b}
+.b.s{padding:7px 11px;font-size:12px}
+input,textarea,select{
+  border:1px solid rgba(72,154,220,.48);border-radius:11px;
+  background:rgba(1,8,20,.78);color:#f4f8ff;padding:12px;
+  outline:none;transition:border-color .18s,box-shadow .18s;
+}
+input:focus,textarea:focus,select:focus{border-color:#079cff;box-shadow:0 0 0 3px rgba(0,145,255,.13)}
+input::placeholder,textarea::placeholder{color:#8298b5}
+.mu{color:var(--mu)}
+.av{background:linear-gradient(145deg,#00baff,#1249d8);color:white;border:1px solid #55caff}
+.lk{border:1px solid rgba(0,153,255,.45);border-radius:12px;background:linear-gradient(100deg,#0759c9,#078ee8);color:white}
+.tag{background:rgba(0,145,255,.17);border:1px solid rgba(0,145,255,.3);color:#9bdcff;border-radius:20px}
+.u{border-top:1px solid rgba(0,153,255,.2);padding:13px 0}
+.tabs{padding-bottom:5px}
+.ham{border:1px solid #078cff;border-radius:11px;background:rgba(0,110,255,.12)}
+.ham i{background:#55caff}
+.dr{border:1px solid var(--bd);border-radius:15px;padding:12px;background:rgba(2,12,29,.96)}
+.ad{border:1px solid rgba(0,153,255,.4);border-left:4px solid #078cff;border-radius:12px;background:rgba(0,95,190,.1)}
+.ban{border-color:#ff4268}
+.ph{border-radius:12px;border:1px solid var(--bd)}
+@media(max-width:620px){
+  .w{padding:12px}
+  .nav{padding:11px 12px;border-radius:14px}
+  .c{padding:16px;border-radius:15px}
+  .row{align-items:flex-start}
+}
+
 </style>
 </head>
 <body><div class="w" id="app"></div>
@@ -51,7 +135,7 @@ function lists(){const m=S.me,k=m.role+JSON.stringify(m.perms||{});if(k==key)ret
  if(isSt())lsub.push(snap(collection(db,'anuncios'),'ads',(a,b)=>b.at-a.at));
  lsub.push(can('forms')?snap(collection(db,'reqs'),'reqs'):snap(query(collection(db,'reqs'),where('uid','==',m.id)),'reqs'))}
 function draw(){if(!S.ready)return R('<p class="mu">Cargando…</p>');const m=S.me;
- let h='<div class="nav">'+(m&&!m.banned?'<button class="ham" onclick="menu()"><i></i><i></i><i></i></button>':'')+'<b class="f1" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase">Boostylink</b>'+(m?'<button class="b g s" onclick="out()">Salir</button>':'')+'</div>';
+ let h='<div class="nav">'+(m&&!m.banned?'<button class="ham" onclick="menu()"><i></i><i></i><i></i></button>':'')+'<div class="brand f1"><span class="brand-mark">B</span><div><div class="brand-name">Boostylink</div><div class="brand-sub">Conecta · Comparte · Crece</div></div></div>'+(m?'<button class="b g s" onclick="out()">Salir</button>':'')+'</div>';
  if(m&&m.banned)return R(h+`<div class="c ban"><h1> Cuenta bloqueada</h1><p>${esc(m.banMsg)||'Tu cuenta fue bloqueada por no cumplir las normas.'}</p></div>`);
  if(!m)return R(h+'<div class="c"><h1>Bienvenido</h1><p class="mu">Inicia sesión para entrar a la plataforma.</p><button class="b" onclick="login()">Continuar con Google</button><h2>O con correo</h2><input id="ln" placeholder="Nombre (solo al crear cuenta)"><input id="le" type="email" placeholder="Correo"><input id="lp" type="password" placeholder="Contraseña (mín. 6)"><button class="b" onclick="elog()">Entrar</button><button class="b g" onclick="ereg()">Crear cuenta</button><button class="b g s" onclick="forgot()">Olvidé mi contraseña</button><p style="color:var(--rd)">'+esc(err)+'</p></div><h2>Novedades</h2>'+feed());
  const T=[['dash','Mi página'],['feed','Novedades'],['srv','Servicios'],['scr','Scripts']];if(isSt())T.push(['admin',A()?'Jefe':'Panel trabajador']);
