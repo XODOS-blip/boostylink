@@ -360,9 +360,21 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
         <a href="#contacto" aria-label="Facebook" title="Facebook">f</a>
         <a href="#contacto" aria-label="X" title="X">𝕏</a>
       </div>
-      <div class="copyright"><p>© <span id="year"></span> Boostylink. Todos los derechos reservados.</p><p><a href="#contacto">Política de privacidad</a> &nbsp;|&nbsp; <a href="#contacto">Términos de uso</a></p></div>
+      <div class="copyright"><p>© <span id="year"></span> Boostylink. Todos los derechos reservados.</p><p><a href="privacidad.html">Política de privacidad</a> &nbsp;|&nbsp; <a href="terminos.html">Términos de uso</a></p></div>
     </div>
   </footer>
+  <footer style="text-align: center; margin-top: 50px; font-size: 14px;">
+    <p>© 2026 Boostylink - Proyecto de Raúl Parra</p>
+    <a href="privacidad.html">Política de Privacidad</a> | 
+    <a href="terminos.html">Términos y Condiciones</a> | 
+    <a href="mailto:soporte.boostylink@gmail.com">Contacto: soporte.boostylink@gmail.com</a>
+  </footer>
+  <div id="gate" style="display:none;position:fixed;inset:0;z-index:300;background:#030814;flex-direction:column;padding:12px;gap:10px">
+    <div style="display:flex;gap:8px"><button class="btn btn-primary" id="gT1" type="button">Política de Privacidad</button><button class="btn btn-outline" id="gT2" type="button">Términos y Condiciones</button></div>
+    <iframe id="gF" src="privacidad.html" title="Documento legal" style="flex:1;width:100%;border:1px solid var(--line);border-radius:12px;background:#0d1117"></iframe>
+    <label style="font-size:14px"><input type="checkbox" id="gC" style="margin-right:8px">He leído y acepto la Política de Privacidad y los Términos y Condiciones.</label>
+    <button class="btn btn-primary" id="gB" type="button" disabled style="opacity:.5">Entrar a Boostylink</button>
+  </div>
 
   <button class="to-top" id="toTop" type="button" aria-label="Volver arriba">↑</button>
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -370,7 +382,13 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
   </div>
 
   <script>
-
+    (function(){var g=document.getElementById('gate'),ok=0;try{ok=localStorage.getItem('blok')=='1'}catch(e){}
+    if(ok)return;g.style.display='flex';document.body.style.overflow='hidden';
+    var f=document.getElementById('gF'),c=document.getElementById('gC'),b=document.getElementById('gB');
+    document.getElementById('gT1').onclick=function(){f.src='privacidad.html'};
+    document.getElementById('gT2').onclick=function(){f.src='terminos.html'};
+    c.onchange=function(){b.disabled=!c.checked;b.style.opacity=c.checked?1:.5};
+    b.onclick=function(){try{localStorage.setItem('blok','1')}catch(e){}g.style.display='none';document.body.style.overflow=''}})();
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
     menuToggle.addEventListener('click', () => {
