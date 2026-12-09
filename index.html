@@ -438,7 +438,7 @@ const R=h=>document.getElementById('app').innerHTML=h;
 const snap=(q,k,sort)=>onSnapshot(q,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(sort)S[k].sort(sort);draw()},e=>console.log(e));
 onAuthStateChanged(auth,async u=>{subs.forEach(f=>f());lsub.forEach(f=>f());subs=[];lsub=[];key='';S.me=null;
  if(!u){S.ready=true;subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));return draw()}
- const r=doc(db,'users',u.uid);try{if(!(await getDoc(r)).exists())await setDoc(r,{name:u.displayName||pendName||'Usuario',email:u.email||'',photo:u.photoURL||'',bio:'',links:[],verified:u.uid==OWNER,role:u.uid==OWNER?'admin':'user',banned:false,banMsg:'',at:Date.now()})}catch(e){err='Error: '+e.message}
+ const r=doc(db,'users',u.uid);try{if(!(await getDoc(r)).exists()){await setDoc(r,{name:u.displayName||pendName||'Usuario',email:u.email||'',photo:u.photoURL||'',bio:'',links:[],verified:u.uid==OWNER,role:u.uid==OWNER?'admin':'user',banned:false,banMsg:'',at:Date.now()});try{await setDoc(doc(db,'messages','welcome_'+u.uid),{to:u.uid,from:'Boostylink',text:'¡Bienvenido a Boostylink, '+(u.displayName||pendName||'Usuario')+'! 🎉 Aquí tienes herramientas, scripts y tu key diaria. Mira el Tutorial para empezar y entra a Generar key cada día. Cualquier duda: soporte.boostylink@gmail.com',at:Date.now()})}catch(e){}mailWelcome(u)}}catch(e){err='Error: '+e.message}
  subs.push(onSnapshot(r,s=>{S.me={id:u.uid,...s.data()};S.ready=true;lists();draw()}));
  subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));
  subs.push(snap(query(collection(db,'scripts')),'scr',(a,b)=>b.at-a.at));
@@ -528,6 +528,9 @@ const W={addPay:()=>{const g=i=>document.getElementById(i),u=g('pg_u').value,a=N
  pp:()=>{const t=pt.value.trim();if(!t)return;const c=document.getElementById('as')&&as.value=='claude',n=c?'Claude':S.me.name,ro=c?'staff':S.me.role;run(async()=>{await addDoc(collection(db,'posts'),{by:c?'claude':S.me.id,byName:n,byRole:ro,text:t,at:Date.now()})})}};
 Object.assign(window,W);
 
+// ---- Correo de bienvenida (EmailJS): pega aquí tus 3 datos de emailjs.com ----
+const EJS={service:'service_tosyp76',template:'template_e8ikc9f',key:'BVW0RLvf3YwaZgC7x'};
+function mailWelcome(u){if(!EJS.service||!EJS.template||!EJS.key||!u.email)return;fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJS.service,template_id:EJS.template,user_id:EJS.key,template_params:{to_email:u.email,to_name:u.displayName||pendName||'Usuario'}})}).catch(()=>{})}
 const todayS=()=>new Date().toLocaleDateString('en-CA');
 let KG={day:todayS(),key:null,cfg:{},fb:null,step:0,sig:'',ytok:false,run:0,uid:null},tI=0,tSig='';
 try{const sv=JSON.parse(localStorage.getItem('blkg')||'{}');if(sv.day==KG.day){KG.step=sv.step||0;KG.uid=sv.uid}}catch(e){}
