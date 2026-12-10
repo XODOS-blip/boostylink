@@ -246,6 +246,15 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
 .cap{font-size:72px;line-height:1.1}.cap.shake{animation:sh .35s infinite}
 @keyframes sh{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg) scale(1.1)}}
 .keyv{font:700 22px monospace;letter-spacing:.06em;text-align:center}
+.lg{background:linear-gradient(135deg,#e8a0bf 0%,#9b7bb8 40%,#5b7cb8 70%,#3a5a9a 100%);border-radius:20px;padding:60px 16px 28px;margin:44px auto 24px;max-width:460px}
+.lg-box{position:relative}.lg-av{width:80px;height:80px;background:#1a2a4a;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;top:-100px;left:50%;transform:translateX(-50%);box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.lg svg{width:22px;height:22px;fill:none;stroke:#5b6b8a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lg-av svg{width:40px;height:40px;stroke:#fff}
+.lg-card{background:rgba(255,255,255,.88);border-radius:20px;padding:30px 22px 22px;color:#1a2a4a;box-shadow:0 15px 40px rgba(0,0,0,.15)}
+.lg-in{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d5dbe8;border-radius:30px;padding:0 14px;margin-bottom:12px}
+#app .lg-in input{flex:1;min-width:0;background:transparent;border:0;color:#1a2a4a;padding:13px 0;margin:0;outline:0}
+.lg-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:4px 2px 14px;align-items:center}.lg-row a,.lg-row label{color:#3a5a9a;cursor:pointer}
+.lg-or{text-align:center;font-size:12px;color:#5b6b8a;margin:14px 0 10px}
+#app .lg-card .b{background:linear-gradient(110deg,#1a2a4a,#3a5a9a)}#app .lg-card .b.g{background:#fff;color:#1a2a4a;border:1px solid #d5dbe8}
 .tstep{color:var(--blue-2);font-size:12px;font-weight:800;letter-spacing:2px}
 </style>
 </head>
@@ -435,6 +444,11 @@ const A=()=>S.me&&S.me.role=='admin',isSt=()=>S.me&&(A()||S.me.role=='staff'),ca
 const nm=u=>esc(u.name)+(u.verified?BADGE:'')+(u.role=='admin'?'<span class="tag">Jefe</span>':u.role=='staff'?'<span class="tag">'+esc(u.puesto||'Trabajador')+'</span>':'');
 const av=u=>u.photo?`<img class="av" src="${esc(u.photo)}">`:`<div class="av">${esc((u.name||'?')[0])}</div>`;
 const R=h=>document.getElementById('app').innerHTML=h;
+let lmode='login';
+const lgI=(p,t,i,ph)=>`<div class="lg-in"><svg viewBox="0 0 24 24">${p}</svg><input id="${i}" type="${t}" placeholder="${ph}"></div>`;
+const lgU='<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>',lgM='<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',lgL='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
+function lgView(){const r=lmode=='reg';return '<div class="lg"><div class="lg-box"><div class="lg-av"><svg viewBox="0 0 24 24">'+lgU+'</svg></div><div class="lg-card">'+(r?lgI(lgU,'text','ln','Nombre completo'):'<input id="ln" type="hidden">')+lgI(lgM,'email','le','Correo')+lgI(lgL,'password','lp','Contraseña (mín. 6)')+(r?lgI(lgL,'password','lp2','Confirmar contraseña')+'<div class="lg-row"><label><input type="checkbox" id="lt"> Acepto los <a href="terminos.html" target="_blank">términos</a></label><a onclick="lgMode(\'login\')">¿Ya tienes cuenta?</a></div><button class="b" onclick="ereg()">REGISTRARSE</button>':'<div class="lg-row"><a onclick="forgot()">¿Olvidaste tu contraseña?</a><a onclick="lgMode(\'reg\')">Crear cuenta</a></div><button class="b" onclick="elog()">ENTRAR</button>')+'<div class="lg-or">— o —</div><button class="b g" onclick="login()">Continuar con Google</button><p style="color:#c0392b;font-size:13px;text-align:center">'+esc(err)+'</p></div></div></div>'}
+Object.assign(window,{lgMode:x=>{lmode=x;err='';draw()}});
 const snap=(q,k,sort)=>onSnapshot(q,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(sort)S[k].sort(sort);draw()},e=>console.log(e));
 onAuthStateChanged(auth,async u=>{subs.forEach(f=>f());lsub.forEach(f=>f());subs=[];lsub=[];key='';S.me=null;
  if(!u){S.ready=true;subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));return draw()}
@@ -455,7 +469,7 @@ function lists(){const m=S.me,k=m.role+JSON.stringify(m.perms||{});if(k==key)ret
 function draw(){kgDraw();if(!S.ready)return R('<p class="mu">Cargando…</p>');const m=S.me;
  let h='<div class="nav">'+(m&&!m.banned?'<button class="ham" onclick="menu()"><i></i><i></i><i></i></button>':'')+'<b class="f1" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase">Boostylink</b>'+(m?'<button class="b g s" onclick="out()">Salir</button>':'')+'</div>';
  if(m&&m.banned)return R(h+`<div class="c ban"><h1> Cuenta bloqueada</h1><p>${esc(m.banMsg)||'Tu cuenta fue bloqueada por no cumplir las normas.'}</p></div>`);
- if(!m)return R(h+'<div class="c"><h1>Bienvenido</h1><p class="mu">Inicia sesión con tu cuenta de Google para entrar a la plataforma.</p><button class="b" onclick="login()">Iniciar sesión con Google</button><p style="color:var(--rd)">'+esc(err)+'</p></div><h2>Novedades</h2>'+feed());
+ if(!m)return R(h+lgView()+'<h2>Novedades</h2>'+feed());
  const T=[['dash','Mi página'],['feed','Novedades'],['srv','Servicios'],['scr','Scripts']];if(isSt())T.splice(1,0,['card','Mi tarjeta']);h+='<div class="dr'+(mn?' open':'')+'">'+T.map(x=>`<button class="b ${view==x[0]?'':'g'}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')+(isSt()?'<p class="mu" style="margin:12px 0 2px">'+(A()?'Jefe':'Trabajador')+'</p>'+PT().map(x=>`<button class="b ${view=='admin'&&tab==x[0]?'':'g'}" onclick="goP('${x[0]}')">${x[1]}</button>`).join(''):'')+'</div>';if(isSt()&&S.ads&&S.ads.length)h+=S.ads.slice(0,3).map(a=>`<div class="ad"><b>Anuncio del jefe</b><div>${esc(a.text)}</div><div class="mu">${new Date(a.at).toLocaleDateString()}</div></div>`).join('');
  R(h+(view=='admin'&&isSt()?panel():view=='card'?cardView():view=='srv'?srvView():view=='scr'?scrView():view=='feed'?feed():dash()))}
 function feed(){return S.posts.length?S.posts.map(p=>`<div class="c"><b>${esc(p.byName)}${BADGE}</b><span class="tag">${p.byRole=='admin'?'Jefe':'Trabajador'}</span><div class="mu">${new Date(p.at).toLocaleDateString('es')}</div><p>${esc(p.text)}</p></div>`).join(''):'<div class="c mu">Aún no hay publicaciones.</div>'}
@@ -510,7 +524,7 @@ const W={addPay:()=>{const g=i=>document.getElementById(i),u=g('pg_u').value,a=N
  cp:id=>{const s=S.scr.find(x=>x.id==id),e=document.getElementById('t_'+id);const f=()=>{e.select();document.execCommand('copy');alert('Copiado')};navigator.clipboard?navigator.clipboard.writeText(s.text).then(()=>alert('Copiado'),f):f()},
  dw:id=>{const s=S.scr.find(x=>x.id==id),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s.text],{type:'text/plain'}));a.download=(s.title.replace(/[^\w-]+/g,'_')||'script')+'.txt';a.click()},
  elog:()=>run(()=>signInWithEmailAndPassword(auth,le.value.trim(),lp.value)),
- ereg:()=>{const n=ln.value.trim(),e=le.value.trim();if(!n||e.indexOf('@')<1||lp.value.length<6){err='Escribe nombre, correo y contraseña de 6+ caracteres';return draw()}pendName=n;run(async()=>{const c=await createUserWithEmailAndPassword(auth,e,lp.value);await updateProfile(c.user,{displayName:n})})},
+ ereg:()=>{const n=ln.value.trim(),e=le.value.trim();if(!n||e.indexOf('@')<1||lp.value.length<6){err='Escribe nombre, correo y contraseña de 6+ caracteres';return draw()}if(lp.value!==lp2.value){err='Las contraseñas no coinciden';return draw()}if(!lt.checked){err='Debes aceptar los términos';return draw()}pendName=n;run(async()=>{const c=await createUserWithEmailAndPassword(auth,e,lp.value);await updateProfile(c.user,{displayName:n})})},
  forgot:()=>run(async()=>{const e=le.value.trim();if(e.indexOf('@')<1)return alert('Escribe tu correo arriba');await sendPasswordResetEmail(auth,e);alert('Te enviamos un correo para cambiar tu contraseña')}),
  pwr:id=>run(async()=>{const u=S.users.find(x=>x.id==id);await sendPasswordResetEmail(auth,u.email);alert('Correo de cambio de contraseña enviado a '+u.email)}),
  sp:()=>run(()=>updateDoc(doc(db,'users',S.me.id),{name:document.getElementById('pn').value||S.me.name,bio:document.getElementById('pb').value})),
