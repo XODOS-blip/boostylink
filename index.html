@@ -545,7 +545,8 @@ const W={addPay:()=>{const g=i=>document.getElementById(i),u=g('pg_u').value,a=N
 Object.assign(window,W);
 
 // ---- Correo de bienvenida (EmailJS): pega aquí tus 3 datos de emailjs.com ----
-const EJS={service:'service_tosyp76',template:'template_e8ikc9f',key:'BVW0RLvf3YwaZgC7x'};
+const EJS={service:'service_tosyp76',template:'template_e8ikc9f',key:'BVW0RLvf3YwaZgC7x',keyTemplate:''};// keyTemplate: ID de la 2ª plantilla (aviso de nueva key)
+async function kNotify(d){if(!EJS.keyTemplate)return alert('Key guardada. Para avisar por correo pega el ID de tu 2ª plantilla de EmailJS en EJS.keyTemplate.');const L=(S.users||[]).filter(u=>u.email&&!u.banned);if(!L.length||!confirm('Key guardada. ¿Avisar por correo a '+L.length+' usuarios? (EmailJS gratis: 200 correos al mes)'))return;let ok=0;for(const u of L){try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJS.service,template_id:EJS.keyTemplate,user_id:EJS.key,template_params:{to_email:u.email,to_name:u.name||'Usuario',day:d,site_url:'https://xodos-blip.github.io/boostylink/#key'}})});if(r.ok)ok++}catch(e){}await new Promise(r=>setTimeout(r,1100))}alert('Avisos enviados: '+ok+' de '+L.length)}
 function mailWelcome(u){if(!EJS.service||!EJS.template||!EJS.key||!u.email)return;fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJS.service,template_id:EJS.template,user_id:EJS.key,template_params:{to_email:u.email,to_name:u.displayName||pendName||'Usuario',email:u.email,name:u.displayName||pendName||'Usuario'}})}).then(r=>r.text().then(t=>{if(r.ok){try{localStorage.setItem('blm_'+u.uid,'1')}catch(e){}}else console.warn('EmailJS:',r.status,t)})).catch(e=>console.warn('EmailJS:',e))}
 const todayS=()=>new Date().toLocaleDateString('en-CA');
 let KG={day:todayS(),key:null,cfg:{},fb:null,step:0,sig:'',ytok:false,run:0,uid:null},tI=0,tSig='';
@@ -556,7 +557,7 @@ const TUT=[['Bienvenido a Boostylink','Boostylink es una plataforma con herramie
 ['Paso 1: inicia sesión con Google','Para ver los scripts, los servicios y generar tu key es obligatorio iniciar sesión con tu cuenta de Google. Es gratis y toma segundos: toca el botón Acceso o el botón del último paso.'],
 ['Paso 2: conoce el menú','Dentro de tu cuenta tienes: Mi página (tu perfil), Novedades (anuncios), Servicios (monedas de juego) y Scripts (los que sube la comunidad).'],
 ['Paso 3: Generar key','Entra a la sección Generar key y toca el botón Generar key. Cada día hay una key nueva, así que vuelve diario.'],
-['Paso 4: completa la gacha','Para ver la key debes completar la gacha: primero espera 10 minutos con el contador. Cuando termine, el botón se pone verde y aparece Continuar.'],
+['Paso 4: completa la gacha','Para ver la key debes completar la gacha: primero espera 10 segundos con el contador. Cuando termine, el botón se pone verde y aparece Continuar.'],
 ['Paso 5: gira y copia tu key','Toca Continuar, gira la cápsula y se revelará tu key del día. Toca Copiar y úsala donde la necesites. Mañana habrá otra distinta.'],
 ['Paso 6: scripts','En Scripts abre el enlace del video, marca que te suscribiste y que diste like, y se desbloquea el texto para copiarlo o descargarlo. ¡Listo, ya sabes todo!']];
 function tutDraw(){const E=document.getElementById('tutBox');if(!E)return;const m=S.me,sg=tI+'|'+!!m;if(sg==tSig)return;tSig=sg;const L=tI==TUT.length-1;
@@ -567,17 +568,17 @@ function kgDraw(){tutDraw();const E=document.getElementById('keyBox');if(!E)retu
  if(!m)return E.innerHTML='<div class="c"><div class="cap">🔑</div><h2>Tu key de hoy</h2><p class="mu">Inicia sesión con Google para generarla.</p><button class="b" onclick="login()">Generar key</button></div>';
  if(m.banned)return E.innerHTML='<div class="c"><p class="mu">Tu cuenta está bloqueada.</p></div>';
  if(KG.step==0)E.innerHTML='<div class="c"><div class="cap">🎁</div><h2>Key de hoy</h2><p class="mu">Completa la gacha para ver tu key.</p><button class="b" onclick="kgGo(1)">Generar key</button></div>';
- else if(KG.step==1){E.innerHTML='<div class="c"><p class="tstep">GACHA · PASO 1 DE 2</p><h2>Espera 10 minutos</h2><p class="mu">Cuando termine el contador, el botón se pondrá verde.</p><div id="kgT" class="keyv" style="font-size:44px;margin:14px 0">10:00</div><button id="kgCont" class="b g" disabled>Espera para continuar</button></div>';kgTimer()}
+ else if(KG.step==1){E.innerHTML='<div class="c"><p class="tstep">GACHA · PASO 1 DE 2</p><h2>Espera 10 segundos</h2><p class="mu">Cuando termine el contador, el botón se pondrá verde.</p><div id="kgT" class="keyv" style="font-size:44px;margin:14px 0">0:10</div><button id="kgCont" class="b g" disabled>Espera para continuar</button></div>';kgTimer()}
  else if(KG.step==2)E.innerHTML='<div class="c"><p class="tstep">GACHA · PASO 2 DE 2</p><div id="cap" class="cap">🥚</div><h2>Gira la cápsula</h2><button class="b" onclick="kgSpin()">Girar</button></div>';
  else E.innerHTML=k?`<div class="c"><div class="cap">🎉</div><h2>Tu key de hoy</h2><input class="keyv" id="kv" readonly value="${esc(k)}"><button class="b" onclick="kgCopy()">Copiar</button><p class="mu">Mañana habrá una nueva.</p></div>`:'<div class="c"><div class="cap">⏳</div><h2>Aún no hay key de hoy</h2><p class="mu">Vuelve más tarde, el equipo la sube pronto.</p></div>'}
 function kgTimer(){let end=0;try{const t=JSON.parse(localStorage.getItem('blkgt')||'{}');if(t.day==KG.day&&t.uid==KG.uid)end=t.end}catch(e){}
- if(!end){end=Date.now()+600000;try{localStorage.setItem('blkgt',JSON.stringify({day:KG.day,uid:KG.uid,end}))}catch(e){}}
+ if(!end){end=Date.now()+10000;try{localStorage.setItem('blkgt',JSON.stringify({day:KG.day,uid:KG.uid,end}))}catch(e){}}
  clearInterval(KG.ti);const tick=()=>{const t=document.getElementById('kgT'),b=document.getElementById('kgCont');if(!t||!b){clearInterval(KG.ti);return}const l=Math.max(0,Math.ceil((end-Date.now())/1000));t.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');if(!l){clearInterval(KG.ti);b.className='b ok';b.disabled=false;b.textContent='Continuar ✓';b.onclick=()=>kgGo(2)}};tick();KG.ti=setInterval(tick,1000)}
 const KW={tutN:d=>{tI=Math.max(0,Math.min(TUT.length-1,tI+d));tutDraw()},
  kgGo:n=>{KG.step=n;try{localStorage.setItem('blkg',JSON.stringify({day:KG.day,uid:KG.uid,step:n}))}catch(e){}KG.sig='';kgDraw()},
  kgSpin:()=>{const c=document.getElementById('cap');c.classList.add('shake');setTimeout(()=>{c.classList.remove('shake');c.textContent='✨';setTimeout(()=>kgGo(3),700)},2200)},
  kgCopy:()=>{const e=document.getElementById('kv');navigator.clipboard?navigator.clipboard.writeText(e.value).then(()=>alert('Copiado'),()=>{e.select();document.execCommand('copy')}):(e.select(),document.execCommand('copy'),alert('Copiado'))},
- kSave:()=>{const d=kd.value,k=kk.value.trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!k)return alert('Elige fecha y escribe la key');run(()=>setDoc(doc(db,'keys',d),{key:k,day:d,at:Date.now(),by:S.me.id,byName:S.me.name}))},
+ kSave:()=>{const d=kd.value,k=kk.value.trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!k)return alert('Elige fecha y escribe la key');run(async()=>{await setDoc(doc(db,'keys',d),{key:k,day:d,at:Date.now(),by:S.me.id,byName:S.me.name});await kNotify(d)})},
  kDel:d=>confirm('¿Borrar la key de '+d+'?')&&run(()=>deleteDoc(doc(db,'keys',d))),
  kCh:()=>run(()=>setDoc(doc(db,'config','keygen'),{channel:kc.value.trim(),at:Date.now()}))};
 Object.assign(window,KW);
