@@ -227,8 +227,9 @@ input[type=checkbox]{width:auto;margin:0 6px 0 0}.mu{color:var(--mu);font-size:1
 .dr{border:1px solid var(--bd);border-radius:16px;margin-bottom:14px;padding:8px;background:var(--card)}.dr .b{margin:4px 0}
 .ad{padding:10px 12px;margin-bottom:12px;border:1px solid var(--bd);border-left:4px solid var(--blue-2);border-radius:10px;background:var(--card)}
 .sel{width:auto;display:inline-block}
-#loginModal{padding:0;place-items:stretch}#loginModal .modal{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;overflow-y:auto;text-align:left;padding:14px 16px}
-#loginModal .modal-close{z-index:2}
+#loginModal{padding:0;overflow:hidden}#loginModal.open{display:block}
+#loginModal .modal{position:absolute;inset:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;text-align:left;padding:calc(14px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom))}
+#loginModal .modal-close{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:13px}
 
 .dr{display:none}.dr.open{display:block}
 @media(min-width:900px){#app:has(>.dr){display:grid;grid-template-columns:250px 1fr;column-gap:18px;align-items:start}#app:has(>.dr)>*{grid-column:2}#app:has(>.dr)>.nav{grid-column:1/-1}#app:has(>.dr)>.dr{grid-column:1;grid-row:2/span 60;display:block;position:sticky;top:0}.ham{display:none}}
@@ -256,9 +257,145 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
 .lg-or{text-align:center;font-size:12px;color:#5b6b8a;margin:14px 0 10px}
 #app .lg-card .b{background:linear-gradient(110deg,#1a2a4a,#3a5a9a)}#app .lg-card .b.g{background:#fff;color:#1a2a4a;border:1px solid #d5dbe8}
 .tstep{color:var(--blue-2);font-size:12px;font-weight:800;letter-spacing:2px}
+
+/* ===== Iconos SVG ===== */
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em;flex:none}
+.nav-icon .ic{width:16px;height:16px;vertical-align:-3px}
+.login-btn .ic{width:16px;height:16px;vertical-align:-3px}
+.btn .ic{width:16px;height:16px}
+.feature-icon .ic{width:34px;height:34px}
+.service-icon .ic{width:24px;height:24px}
+.socials .ic{width:15px;height:15px}
+.to-top .ic{width:20px;height:20px}
+.nav-actions{display:flex;gap:9px;align-items:center;position:relative}
+
+/* ===== Usuarios activos ===== */
+.live{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(0,200,255,.45);background:rgba(0,20,45,.65);color:#fff;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:600;cursor:pointer;line-height:1}
+.live[hidden]{display:none}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:lp 1.8s infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.live-pop{position:absolute;right:0;top:calc(100% + 12px);z-index:70;width:min(290px,calc(100vw - 28px));max-height:60vh;overflow-y:auto;background:linear-gradient(145deg,#0a1d3a,#030b1c);border:1px solid var(--blue-2);border-radius:16px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.live-pop[hidden]{display:none}
+.live-pop h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-2)}
+.live-pop p{margin:0;color:var(--muted);font-size:13px}
+.lu{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(0,157,255,.2);font-size:14px}
+.lu:first-of-type{border-top:0}
+.lu .lav{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;overflow:hidden;flex:none}
+.lu .lav img{width:100%;height:100%;object-fit:cover}
+.lu em{font-style:normal;font-size:11px;color:var(--muted);margin-left:auto}
+@media(max-width:1180px){.live .lt{display:none}}
+
+/* ===== Generador de key ===== */
+.kmode{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--blue-2);margin:0 0 6px}
+.kmode i{width:4px;height:4px;border-radius:50%;background:var(--blue-2);opacity:.6}
+.kmode .ic{width:16px;height:16px}
+.tri{position:relative;height:216px;max-width:560px;margin:0 auto 18px}
+.tri-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tri-l path{fill:none;stroke:var(--blue-2);stroke-width:1.5;opacity:.55;vector-effect:non-scaling-stroke}
+.tri-l path.dsh{stroke-dasharray:4 5;opacity:.35}
+.tri-a{position:absolute;left:50%;top:calc(24% - 45px);transform:translateX(-50%);z-index:2}
+.tri-av{width:90px;height:90px;border-radius:50%;padding:3px;background:linear-gradient(140deg,#00c8ff,#0060dc);box-shadow:0 0 28px rgba(0,160,255,.5)}
+.tri-av>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#06142c;color:#fff;font-size:34px;font-weight:800}
+.tri-n{position:absolute;top:calc(80% - 34px);width:46%;min-height:68px;padding:10px 10px 9px;text-align:center;border-radius:14px;border:1px solid rgba(0,157,255,.55);background:linear-gradient(145deg,rgba(8,27,55,.97),rgba(3,10,24,.97));box-shadow:inset 0 0 18px rgba(0,128,255,.08);z-index:2;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.tri-nl{left:0}.tri-nr{right:0}
+.tri-n small{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-2);font-weight:700}
+.tri-n b{font-size:15px;line-height:1.2;word-break:break-word}
+.tri-n em{font-style:normal;font-size:11px;color:var(--muted);min-height:14px}
+.tri-n em.xp{color:#ff6b6f;font-weight:700}
+#keyBox .kc{padding:24px 18px}
+.kic{width:62px;height:62px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;color:var(--blue-2);background:rgba(0,140,255,.12);border:1px solid rgba(0,200,255,.45);box-shadow:0 0 24px rgba(0,145,255,.2)}
+.kic .ic{width:28px;height:28px}
+.kic.ok{color:#4ade80;background:rgba(34,197,94,.12);border-color:rgba(74,222,128,.5);box-shadow:0 0 24px rgba(34,197,94,.2)}
+.kic.bad{color:#ff6b6f;background:rgba(229,72,77,.12);border-color:rgba(255,107,111,.5);box-shadow:none}
+.rgw{position:relative;width:150px;height:150px;margin:6px auto 10px}
+.rg{width:100%;height:100%;display:block;overflow:visible}
+.rg-b{fill:none;stroke:rgba(0,157,255,.18);stroke-width:7}
+.rg-p{fill:none;stroke:url(#rgg);stroke-width:7;stroke-linecap:round;stroke-dasharray:339.29;stroke-dashoffset:339.29;filter:drop-shadow(0 0 6px rgba(0,190,255,.6))}
+.rg-t{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.stg{list-style:none;margin:6px auto 4px;padding:0;max-width:300px;text-align:left}
+.stg li{display:flex;align-items:center;gap:10px;padding:6px 0;color:#7f93ad;font-size:14px;transition:color .25s}
+.stg .sd{width:16px;height:16px;border-radius:50%;border:2px solid #36506f;flex:none;position:relative}
+.stg li.on{color:#fff}.stg li.on .sd{border-color:var(--blue-2);border-top-color:transparent;animation:spn .8s linear infinite}
+.stg li.dn{color:#cfe6ff}.stg li.dn .sd{background:var(--blue);border-color:var(--blue)}
+.stg li.dn .sd::after{content:"";position:absolute;left:3.5px;top:.5px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes spn{to{transform:rotate(360deg)}}
+.kmodel{font-size:16px;margin:8px 0 4px}
+.kerr{color:#ff6b6f;font-size:13px;min-height:18px;margin:8px 0 0}
+.hold{position:relative;width:150px;height:150px;margin:8px auto 8px;border:0;padding:0;background:none;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-radius:50%;color:#fff}
+.hold .rg-p{stroke:url(#rgg)}
+.hold .hi{position:absolute;inset:22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#0a4fd1,#02173a 75%);border:1px solid rgba(0,200,255,.5);transition:transform .15s}
+.hold .hi .ic{width:38px;height:38px}
+.hold.on .hi{transform:scale(.93)}
+.keyv{font:700 22px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-align:center}
+.cpd{margin-top:8px}
+
+/* ===== Verificacion (formulario) ===== */
+#app .nav{padding-right:46px}
+.fph{margin-top:8px}.fph img{max-height:130px;width:auto}
+#app .vf label.mu{display:block;margin-top:10px}
+#app .vf .b.vf-send{margin-top:14px;min-height:46px;box-shadow:0 6px 22px rgba(0,122,255,.35)}
+
+/* ===== Asistente (bot) ===== */
+.bot{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:150;font-size:14px}
+.bot-fab{position:relative;width:54px;height:54px;border-radius:50%;border:1px solid var(--blue-2);background:linear-gradient(140deg,#0a4fd1,#02173a);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,120,255,.4);padding:0}
+.bot-fab .ic{width:24px;height:24px}
+.bot-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#ff4d4f;border:2px solid #030814}
+.bot-dot[hidden]{display:none}
+.bot-tip{position:absolute;left:0;bottom:66px;width:min(270px,calc(100vw - 32px));background:linear-gradient(145deg,#0a1d3a,#030b1c);border:1px solid var(--blue-2);border-radius:16px;padding:12px 34px 12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.bot-tip[hidden],.bot-panel[hidden]{display:none}
+.bot-tip p{margin:0 0 8px;color:#e6f0ff;line-height:1.4}
+.bot-go{border:0;border-radius:20px;background:linear-gradient(110deg,#087cff,#0060dc);color:#fff;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer}
+.bot-x{position:absolute;top:6px;right:8px;border:0;background:transparent;color:#cfe6ff;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
+.bot-panel{position:absolute;left:0;bottom:66px;width:min(360px,calc(100vw - 32px));height:min(500px,calc(100vh - 150px));display:flex;flex-direction:column;background:linear-gradient(160deg,#0a1d3a,#030b1c);border:1px solid var(--blue-2);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden}
+.bot-panel[hidden]{display:none}
+.bot-panel header{position:relative;padding:12px 40px 12px 14px;border-bottom:1px solid rgba(0,157,255,.3)}
+.bot-h{display:flex;align-items:center;gap:10px}
+.bot-h small{display:block;color:var(--muted);font-size:11px}
+.bot-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,140,255,.18);border:1px solid rgba(0,200,255,.5);color:var(--blue-2)}
+.bot-av .ic{width:18px;height:18px}
+.bot-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.bm{max-width:88%;padding:9px 12px;border-radius:14px;line-height:1.4;white-space:pre-wrap}
+.bm.b{align-self:flex-start;background:rgba(0,140,255,.14);border:1px solid rgba(0,157,255,.35);color:#eaf3ff;border-bottom-left-radius:4px}
+.bm.u{align-self:flex-end;background:linear-gradient(110deg,#087cff,#0060dc);color:#fff;border-bottom-right-radius:4px}
+.bot-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+.bot-chips button{border:1px solid rgba(0,200,255,.5);background:rgba(0,20,45,.65);color:#dff1ff;border-radius:18px;padding:6px 11px;font-size:12px;cursor:pointer}
+.bot-in{display:flex;gap:8px;padding:10px 12px calc(10px);border-top:1px solid rgba(0,157,255,.3);margin:0}
+.bot-in input{flex:1;margin:0;font-size:16px;border-radius:20px;padding:9px 14px;background:rgba(0,12,28,.8);border:1px solid var(--bd);color:#fff}
+.bot-in button{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(110deg,#087cff,#0060dc);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.bot-in button .ic{width:18px;height:18px}
+@media(max-width:430px){.tri-n b{font-size:14px}.tri{height:208px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7"/><path d="M12 17.2v.1"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.1"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.5 0 4.5 1.5 4.5 4.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.1"/></symbol>
+<linearGradient id="rgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c8ff"/><stop offset="1" stop-color="#078cff"/></linearGradient>
+</defs></svg>
 <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#inicio" aria-label="Boostylink, inicio">
@@ -266,17 +403,19 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
         <span><span class="brand-name">Boostylink</span><span class="brand-tag">Innovación sin límites</span></span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
-        <a class="nav-link active" href="#inicio"><span class="nav-icon">⌂</span> Inicio</a>
-        <a class="nav-link" href="#tutorial"><span class="nav-icon">?</span> Tutorial</a>
-        <a class="nav-link" href="#key"><span class="nav-icon">🔑</span> Generar key</a>
-        <a class="nav-link" href="#servicios"><span class="nav-icon">⚙</span> Servicios</a>
-        <a class="nav-link" href="#nosotros"><span class="nav-icon">◉</span> Nosotros</a>
-        <a class="nav-link" href="#soporte"><span class="nav-icon">♧</span> Soporte</a>
-        <a class="nav-link" href="#contacto"><span class="nav-icon">✉</span> Contacto</a>
+        <a class="nav-link active" href="#inicio"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span> Inicio</a>
+        <a class="nav-link" href="#tutorial"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></span> Tutorial</a>
+        <a class="nav-link" href="#key"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg></span> Generar key</a>
+        <a class="nav-link" href="#servicios"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span> Servicios</a>
+        <a class="nav-link" href="#nosotros"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span> Nosotros</a>
+        <a class="nav-link" href="#soporte"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span> Soporte</a>
+        <a class="nav-link" href="#contacto"><span class="nav-icon"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span> Contacto</a>
       </nav>
       <div class="nav-actions">
-        <button class="login-btn" id="loginOpen" type="button"><span>♟</span> Acceso</button>
-        <button class="menu-btn" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+        <button class="live" id="liveBtn" type="button" hidden aria-haspopup="true" aria-expanded="false" aria-label="Usuarios activos"><span class="dot"></span><b id="liveN">0</b><span class="lt">activos</span></button>
+        <div class="live-pop" id="livePop" hidden></div>
+        <button class="login-btn" id="loginOpen" type="button"><span><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span> Acceso</button>
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
@@ -291,8 +430,8 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
           <p class="hero-subtitle">Innovación, tecnología y soluciones<br>para <strong>un mundo mejor.</strong></p>
           <p class="hero-copy">Somos una empresa dedicada a ofrecerte herramientas, servicios y soporte tecnológico para acompañarte en cada proyecto.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#tutorial">✦ Comenzar ahora <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#nosotros"><span aria-hidden="true">▶</span> Conocer más</a>
+            <a class="btn btn-primary" href="#tutorial"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg> Comenzar ahora <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#nosotros"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Conocer más</a>
           </div>
         </div>
       </div>
@@ -300,10 +439,10 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
 
     <section class="features" aria-label="Ventajas de Boostylink" data-page="inicio">
       <div class="container feature-grid">
-        <article class="feature-card"><span class="feature-icon">ϟ</span><div><h3>Tecnología avanzada</h3><p>Ideas que miran al futuro.</p></div></article>
-        <article class="feature-card"><span class="feature-icon">◆</span><div><h3>Seguridad y confianza</h3><p>Tu tranquilidad es importante.</p></div></article>
-        <article class="feature-card"><span class="feature-icon">☏</span><div><h3>Soporte cercano</h3><p>Estamos aquí para ayudarte.</p></div></article>
-        <article class="feature-card"><span class="feature-icon">♟</span><div><h3>Comunidad activa</h3><p>Crezcamos juntos.</p></div></article>
+        <article class="feature-card"><span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><div><h3>Tecnología avanzada</h3><p>Ideas que miran al futuro.</p></div></article>
+        <article class="feature-card"><span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Seguridad y confianza</h3><p>Tu tranquilidad es importante.</p></div></article>
+        <article class="feature-card"><span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg></span><div><h3>Soporte cercano</h3><p>Estamos aquí para ayudarte.</p></div></article>
+        <article class="feature-card"><span class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>Comunidad activa</h3><p>Crezcamos juntos.</p></div></article>
       </div>
     </section>
 
@@ -326,9 +465,9 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
           <p class="section-copy">Un espacio para descubrir cómo la tecnología puede ayudarte a alcanzar tus objetivos.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card"><div class="service-icon">⌘</div><h3>Soluciones tecnológicas</h3><p>Herramientas digitales pensadas para simplificar tareas y mejorar tus proyectos.</p></article>
-          <article class="service-card"><div class="service-icon">⚙</div><h3>Desarrollo e innovación</h3><p>Ideas convertidas en experiencias digitales modernas, útiles y accesibles.</p></article>
-          <article class="service-card"><div class="service-icon">◈</div><h3>Asistencia y soporte</h3><p>Orientación para resolver dudas y ayudarte a sacar el máximo provecho de la tecnología.</p></article>
+          <article class="service-card"><div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div><h3>Soluciones tecnológicas</h3><p>Herramientas digitales pensadas para simplificar tareas y mejorar tus proyectos.</p></article>
+          <article class="service-card"><div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></div><h3>Desarrollo e innovación</h3><p>Ideas convertidas en experiencias digitales modernas, útiles y accesibles.</p></article>
+          <article class="service-card"><div class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg></div><h3>Asistencia y soporte</h3><p>Orientación para resolver dudas y ayudarte a sacar el máximo provecho de la tecnología.</p></article>
         </div>
       </div>
     </section>
@@ -363,11 +502,11 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
     <div class="container footer-row">
       <a class="footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">B</span><strong>Boostylink</strong><span class="footer-tag">Innovación sin límites</span></a>
       <div class="socials" aria-label="Redes sociales">
-        <a href="#contacto" aria-label="YouTube" title="YouTube">▶</a>
-        <a href="#contacto" aria-label="Comunidad" title="Comunidad">◉</a>
-        <a href="#contacto" aria-label="GitHub" title="GitHub">⌘</a>
+        <a href="#contacto" aria-label="YouTube" title="YouTube"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></a>
+        <a href="#contacto" aria-label="Comunidad" title="Comunidad"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></a>
+        <a href="#contacto" aria-label="GitHub" title="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></a>
         <a href="#contacto" aria-label="Facebook" title="Facebook">f</a>
-        <a href="#contacto" aria-label="X" title="X">𝕏</a>
+        <a href="#contacto" aria-label="X" title="X">X</a>
       </div>
       <div class="copyright"><p>© <span id="year"></span> Boostylink. Todos los derechos reservados.</p><p><a href="privacidad.html">Política de privacidad</a> &nbsp;|&nbsp; <a href="terminos.html">Términos de uso</a></p></div>
     </div>
@@ -385,7 +524,79 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
     <button class="btn btn-primary" id="gB" type="button" disabled style="opacity:.5">Entrar a Boostylink</button>
   </div>
 
-  <button class="to-top" id="toTop" type="button" aria-label="Volver arriba">↑</button>
+  <div class="bot" id="bot">
+    <div class="bot-tip" id="botTip" hidden role="status"><button class="bot-x" type="button" aria-label="Cerrar aviso" onclick="blBot.hideTip()">&times;</button><p id="botTipT"></p><button class="bot-go" type="button" onclick="blBot.open()">Ver ayuda</button></div>
+    <section class="bot-panel" id="botPanel" hidden role="dialog" aria-label="Asistente de ayuda">
+      <header><div class="bot-h"><span class="bot-av"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b>Asistente Boostylink</b><small>Solo te respondo cuando necesitas ayuda</small></div></div><button class="bot-x" type="button" aria-label="Cerrar" onclick="blBot.close()">&times;</button></header>
+      <div class="bot-msgs" id="botMsgs"></div>
+      <div class="bot-chips" id="botChips"></div>
+      <form class="bot-in" id="botForm" autocomplete="off"><input id="botQ" placeholder="Escribe tu duda..." aria-label="Escribe tu duda"><button type="submit" aria-label="Enviar"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></form>
+    </section>
+    <button class="bot-fab" id="botFab" type="button" aria-label="Abrir ayuda" onclick="blBot.toggle()"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="bot-dot" id="botDot" hidden></span></button>
+  </div>
+  <script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var norm=function(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+  var KB=[
+    {k:['no hay key','aun no hay','no aparece','no sale','no me sale','vacia','pendiente','no veo la key','sin key'],a:'Si dice que aún no hay key, el equipo todavía no la sube. Vuelve en un rato. Si aparece como Expirada, espera a que suban la nueva.'},
+    {k:['generar','genero','generador','key','clave','llave','codigo'],a:'Para generar tu key: entra a Generar key, inicia sesión y toca Generar key. Completa la verificación y toca Copiar. Arriba verás quién subió la key y cuánto tiempo dura.'},
+    {k:['expira','expirada','dura','duracion','cuanto tiempo','vence','caduca','restan'],a:'Arriba de la key ves cuánto dura y cuánto tiempo le queda. Cuando termina, debes esperar a que el equipo suba una nueva.'},
+    {k:['iphone','ios','apple'],a:function(){return window.BL_IOS?'Tu iPhone usa el Modo iOS: eliges el modelo, esperas la verificación del dispositivo y mantienes presionado el botón para revelar tu key.':'El Modo iOS solo está disponible en iPhone. En tu dispositivo se usa el generador estándar.'}},
+    {k:['iniciar','sesion','login','entrar','acceso','google','no puedo entrar','contrasena','olvide'],a:'Toca Acceso y entra con Google o con tu correo. Si la ventana de Google no abre, permite las ventanas emergentes del navegador. Si olvidaste tu contraseña, usa la opción para recuperarla en la pantalla de acceso.'},
+    {k:['verificacion','verificar','verificado','formulario','insignia','enviar formulario'],a:'Para verificar tu cuenta: entra a Acceso, abre Mi página y baja a Solicitar verificación. Escribe tu correo, tu información, sube una foto y toca Enviar formulario. La respuesta llega a tus Mensajes.'},
+    {k:['script','scripts','suscrib','like'],a:'En Scripts abre el enlace del video, marca que te suscribiste y que diste like, y se desbloquea el texto para copiarlo o descargarlo.'},
+    {k:['copiar','copia','copy','portapapeles','no copia'],a:'Toca el botón Copiar debajo de la key. Si no se copia, mantén presionada la key y elige Copiar.'},
+    {k:['bloqueada','bloqueado','ban','suspendida'],a:'Si tu cuenta fue bloqueada, escribe a soporte.boostylink@gmail.com explicando tu caso.'},
+    {k:['activos','conectados','online','en linea','quien esta','usuarios'],a:function(){var n=window.blLive;return n?'Ahora mismo hay '+n+' '+(n==1?'persona activa':'personas activas')+' usando la página. Toca el contador de arriba para ver quién es.':'El contador de arriba muestra cuántas personas están usando la página ahora.'}},
+    {k:['contacto','soporte','ayuda humana','correo','email','hablar','escribir'],a:'Puedes escribirnos desde la sección Contacto o a soporte.boostylink@gmail.com. Te respondemos por mensaje dentro de la plataforma.'},
+    {k:['tutorial','empezar','como empiezo','no entiendo','guia'],a:'En la sección Tutorial tienes la guía paso a paso para usar Boostylink.'},
+    {k:['hola','buenas','buenos dias','buenas tardes'],a:'Hola, dime en qué necesitas ayuda.'}
+  ];
+  var CHIPS=['No me sale la key','Cómo genero mi key','Iniciar sesión','Verificar mi cuenta','Contactar soporte'];
+  var started=false,tipAnswer='',lastErr=0;
+  var shown={};try{shown=JSON.parse(sessionStorage.getItem('blbt')||'{}')}catch(e){}
+  function remember(){try{sessionStorage.setItem('blbt',JSON.stringify(shown))}catch(e){}}
+  function add(who,t){var m=$('botMsgs');if(!m)return;var d=document.createElement('div');d.className='bm '+who;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight}
+  function answer(q){var n=norm(q),best=null,bs=0;KB.forEach(function(e){var s=0;e.k.forEach(function(w){if(n.indexOf(norm(w))>-1)s+=norm(w).length>4?2:1});if(s>bs){bs=s;best=e}});
+    if(!best)return 'No estoy seguro de haber entendido. Elige un tema de abajo o escríbenos a soporte.boostylink@gmail.com y una persona te ayuda.';
+    return typeof best.a=='function'?best.a():best.a}
+  function ask(q){add('u',q);setTimeout(function(){add('b',answer(q))},350)}
+  function chips(){var c=$('botChips');if(!c||c.childNodes.length)return;CHIPS.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){ask(t)};c.appendChild(b)})}
+  function start(){if(started)return;started=true;add('b','Hola, soy el asistente de Boostylink. Dime en qué necesitas ayuda o elige un tema.');chips()}
+  var API={
+    open:function(){start();$('botPanel').hidden=false;$('botDot').hidden=true;API.hideTip();if(tipAnswer){add('b',tipAnswer);tipAnswer=''}setTimeout(function(){var q=$('botQ');if(q&&window.innerWidth>760)q.focus()},50)},
+    close:function(){$('botPanel').hidden=true},
+    toggle:function(){$('botPanel').hidden?API.open():API.close()},
+    hideTip:function(){$('botTip').hidden=true},
+    tip:function(kind,text,ans){
+      if(!$('botPanel').hidden)return;
+      if(kind!='error'&&shown[kind])return;
+      if(kind=='error'){if(Date.now()-lastErr<90000)return;lastErr=Date.now()}else{shown[kind]=1;remember()}
+      tipAnswer=ans||'';$('botTipT').textContent=text;$('botTip').hidden=false;$('botDot').hidden=false;
+      clearTimeout(API._t);API._t=setTimeout(API.hideTip,22000)},
+    trigger:function(msg){
+      var m=norm(msg),a='Ocurrió un problema. Intenta de nuevo y, si sigue igual, escríbenos a soporte.boostylink@gmail.com.';
+      if(m.indexOf('permission')>-1||m.indexOf('permiso')>-1)a='Parece un problema de permisos. Cierra sesión, vuelve a entrar y prueba otra vez. Si continúa, avisa a soporte.boostylink@gmail.com.';
+      else if(m.indexOf('network')>-1||m.indexOf('red')>-1||m.indexOf('offline')>-1)a='Parece un problema de conexión. Revisa tu internet y vuelve a intentar.';
+      else if(m.indexOf('popup')>-1)a='El navegador bloqueó la ventana de acceso. Permite las ventanas emergentes y toca de nuevo Continuar con Google.';
+      else if(m.indexOf('password')>-1||m.indexOf('credential')>-1||m.indexOf('invalid')>-1)a='Revisa tu correo y tu contraseña. Si no la recuerdas, usa la opción para recuperarla en la pantalla de acceso.';
+      API.tip('error','Parece que hubo un problema. Puedo ayudarte.',a)}
+  };
+  window.blBot=API;
+  $('botForm').addEventListener('submit',function(e){e.preventDefault();var q=$('botQ'),v=q.value.trim();if(!v)return;q.value='';ask(v)});
+  // El asistente solo avisa cuando detecta que el usuario esta atascado
+  var lastSig='',since=Date.now(),loginSince=0;
+  setInterval(function(){
+    var c=window.blCtx||{},h=location.hash,lm=$('loginModal');
+    if(h=='#key'&&c.logged){var s='k'+c.step;if(s!=lastSig){lastSig=s;since=Date.now()}else if(c.step<3&&Date.now()-since>45000&&document.visibilityState=='visible'){API.tip('key','Parece que te quedaste en la key. Puedo guiarte.','Para generar tu key: toca Generar key, completa la verificación y toca Copiar. Si algo no avanza, recarga la página y vuelve a intentarlo.')}}else{lastSig='';since=Date.now()}
+    if(lm&&lm.classList.contains('open')&&!c.logged){if(!loginSince)loginSince=Date.now();else if(Date.now()-loginSince>25000)API.tip('login','¿Tardas en entrar? Te explico cómo iniciar sesión.','Toca Continuar con Google o usa tu correo y contraseña. Si la ventana de Google no abre, permite las ventanas emergentes del navegador.')}else loginSince=0;
+  },3000);
+})();
+
+  </script>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Volver arriba"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal"><button class="modal-close" id="loginClose" type="button" aria-label="Cerrar">×</button><div class="w" id="app"></div></div>
   </div>
@@ -403,10 +614,10 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '×' : '☰';
+      menuToggle.innerHTML = isOpen ? '<svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>' : '<svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>';
     });
     mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      mainNav.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.textContent = '☰';
+      mainNav.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>';
     }));
     const modal = document.getElementById('loginModal');
     const closeModal = () => modal.classList.remove('open');
@@ -418,6 +629,7 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
     window.addEventListener('scroll', () => toTop.classList.toggle('visible', window.scrollY > 420), { passive: true });
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.getElementById('year').textContent = new Date().getFullYear();
+    (function(){var b=document.getElementById('liveBtn'),p=document.getElementById('livePop');b.addEventListener('click',function(e){e.stopPropagation();p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)p.hidden=true})})();
     document.getElementById('contactForm').addEventListener('submit', event => { event.preventDefault(); if (window.sendContact) window.sendContact(event.target); });
     const pages = ['inicio','servicios','nosotros','soporte','contacto','tutorial','key'];
     const navLinks = [...document.querySelectorAll('.nav-link')];
@@ -432,7 +644,7 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,updateProfile}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,query,where,orderBy,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,addDoc,collection,query,where,orderBy,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCLCl9RYU81vYe6TU2FjHPJgdzN5Dt71U4",authDomain:"arriba-mods-studio.firebaseapp.com",projectId:"arriba-mods-studio",storageBucket:"arriba-mods-studio.firebasestorage.app",messagingSenderId:"476594199521",appId:"1:476594199521:web:d201fb0427e9e87b96d0a0"});
 const auth=getAuth(app),db=getFirestore(app),OWNER='PqNpaALNiyVqtoavu7yVdKQjZ5L2';let pendName='';let ck={};try{ck=JSON.parse(localStorage.getItem('blck')||'{}')}catch(e){}
 const BADGE='<svg class="bd" width="18" height="18" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1l2.6 2 3.2-.2 1.1 3 2.7 1.8-1 3.1 1 3.1-2.7 1.8-1.1 3-3.2-.2L12 23l-2.6-2-3.2.2-1.1-3L2.4 16.4l1-3.1-1-3.1 2.7-1.8 1.1-3 3.2.2z"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -443,7 +655,7 @@ const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const A=()=>S.me&&S.me.role=='admin',isSt=()=>S.me&&(A()||S.me.role=='staff'),can=p=>S.me&&(A()||(S.me.role=='staff'&&S.me.perms&&S.me.perms[p]));
 const nm=u=>esc(u.name)+(u.verified?BADGE:'')+(u.role=='admin'?'<span class="tag">Jefe</span>':u.role=='staff'?'<span class="tag">'+esc(u.puesto||'Trabajador')+'</span>':'');
 const av=u=>u.photo?`<img class="av" src="${esc(u.photo)}">`:`<div class="av">${esc((u.name||'?')[0])}</div>`;
-const R=h=>document.getElementById('app').innerHTML=h;
+const R=h=>{const a=document.getElementById('app'),k={};['fe','fi'].forEach(i=>{const e=document.getElementById(i);if(e)k[i]=e.value});const f=document.activeElement,fid=f&&f.id&&k.hasOwnProperty(f.id)?f.id:null,pos=fid?f.selectionStart:0;a.innerHTML=h;for(const i in k){const e=document.getElementById(i);if(e&&k[i]!=='')e.value=k[i]}if(fid){const e=document.getElementById(fid);if(e){e.focus();try{e.setSelectionRange(pos,pos)}catch(x){}}}};
 let lmode='login';
 const lgI=(p,t,i,ph)=>`<div class="lg-in"><svg viewBox="0 0 24 24">${p}</svg><input id="${i}" type="${t}" placeholder="${ph}"></div>`;
 const lgU='<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>',lgM='<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',lgL='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
@@ -453,7 +665,7 @@ const snap=(q,k,sort)=>onSnapshot(q,s=>{S[k]=s.docs.map(d=>({id:d.id,...d.data()
 onAuthStateChanged(auth,async u=>{subs.forEach(f=>f());lsub.forEach(f=>f());subs=[];lsub=[];key='';S.me=null;
  if(!u){S.ready=true;subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));return draw()}
  const r=doc(db,'users',u.uid);try{if(!(await getDoc(r)).exists()){await setDoc(r,{name:u.displayName||pendName||'Usuario',email:u.email||'',photo:u.photoURL||'',bio:'',links:[],verified:u.uid==OWNER,role:u.uid==OWNER?'admin':'user',banned:false,banMsg:'',at:Date.now()})}}catch(e){err='Error: '+e.message}
- try{if(!localStorage.getItem('blw_'+u.uid)){await setDoc(doc(db,'messages','welcome_'+u.uid),{to:u.uid,from:'Boostylink',text:'¡Bienvenido a Boostylink, '+(u.displayName||pendName||'Usuario')+'! 🎉 Aquí tienes herramientas, scripts y tu key diaria. Mira el Tutorial para empezar y entra a Generar key cada día. Cualquier duda: soporte.boostylink@gmail.com',at:Date.now()});localStorage.setItem('blw_'+u.uid,'1')}}catch(e){}
+ try{if(!localStorage.getItem('blw_'+u.uid)){await setDoc(doc(db,'messages','welcome_'+u.uid),{to:u.uid,from:'Boostylink',text:'¡Bienvenido a Boostylink, '+(u.displayName||pendName||'Usuario')+'! Aquí tienes herramientas, scripts y tu key diaria. Mira el Tutorial para empezar y entra a Generar key cada día. Cualquier duda: soporte.boostylink@gmail.com',at:Date.now()});localStorage.setItem('blw_'+u.uid,'1')}}catch(e){}
  try{if(!localStorage.getItem('blm_'+u.uid))mailWelcome(u)}catch(e){}
  subs.push(onSnapshot(r,s=>{S.me={id:u.uid,...s.data()};S.ready=true;lists();draw()}));
  subs.push(snap(query(collection(db,'posts'),orderBy('at','desc')),'posts'));
@@ -468,21 +680,21 @@ function lists(){const m=S.me,k=m.role+JSON.stringify(m.perms||{});if(k==key)ret
  lsub.push(can('forms')?snap(collection(db,'reqs'),'reqs'):snap(query(collection(db,'reqs'),where('uid','==',m.id)),'reqs'))}
 function draw(){kgDraw();if(!S.ready)return R('<p class="mu">Cargando…</p>');const m=S.me;
  let h='<div class="nav">'+(m&&!m.banned?'<button class="ham" onclick="menu()"><i></i><i></i><i></i></button>':'')+'<b class="f1" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase">Boostylink</b>'+(m?'<button class="b g s" onclick="out()">Salir</button>':'')+'</div>';
- if(m&&m.banned)return R(h+`<div class="c ban"><h1> Cuenta bloqueada</h1><p>${esc(m.banMsg)||'Tu cuenta fue bloqueada por no cumplir las normas.'}</p></div>`);
+ if(m&&m.banned)return R(h+`<div class="c ban"><h1>Cuenta bloqueada</h1><p>${esc(m.banMsg)||'Tu cuenta fue bloqueada por no cumplir las normas.'}</p></div>`);
  if(!m)return R(h+lgView()+'<h2>Novedades</h2>'+feed());
  const T=[['dash','Mi página'],['feed','Novedades'],['srv','Servicios'],['scr','Scripts']];if(isSt())T.splice(1,0,['card','Mi tarjeta']);h+='<div class="dr'+(mn?' open':'')+'">'+T.map(x=>`<button class="b ${view==x[0]?'':'g'}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')+(isSt()?'<p class="mu" style="margin:12px 0 2px">'+(A()?'Jefe':'Trabajador')+'</p>'+PT().map(x=>`<button class="b ${view=='admin'&&tab==x[0]?'':'g'}" onclick="goP('${x[0]}')">${x[1]}</button>`).join(''):'')+'</div>';if(isSt()&&S.ads&&S.ads.length)h+=S.ads.slice(0,3).map(a=>`<div class="ad"><b>Anuncio del jefe</b><div>${esc(a.text)}</div><div class="mu">${new Date(a.at).toLocaleDateString()}</div></div>`).join('');
  R(h+(view=='admin'&&isSt()?panel():view=='card'?cardView():view=='srv'?srvView():view=='scr'?scrView():view=='feed'?feed():dash()))}
 function feed(){return S.posts.length?S.posts.map(p=>`<div class="c"><b>${esc(p.byName)}${BADGE}</b><span class="tag">${p.byRole=='admin'?'Jefe':'Trabajador'}</span><div class="mu">${new Date(p.at).toLocaleDateString('es')}</div><p>${esc(p.text)}</p></div>`).join(''):'<div class="c mu">Aún no hay publicaciones.</div>'}
 function dash(){const m=S.me,mine=S.reqs.filter(r=>r.uid==m.id).sort((a,b)=>a.at-b.at).pop();
- const inbox=S.msgs.length?`<div class="c"><h2> Mensajes (${S.msgs.length})</h2>${S.msgs.map(x=>`<div class="u"><b>${esc(x.from)}</b> <span class="mu">${new Date(x.at).toLocaleString('es')}</span><br>${esc(x.text)}</div>`).join('')}</div>`:'';
- const form=m.verified?'':`<div class="c"><h2>Solicitar verificación</h2>${mine&&mine.st=='pending'?'<p class="mu">Tu solicitud está en revisión.</p>':`${mine&&mine.st=='no'?'<p style="color:var(--rd)">Tu última solicitud fue rechazada.</p>':''}<input id="fe" type="email" placeholder="Tu correo" value="${esc(m.email)}"><textarea id="fi" rows="3" placeholder="Información: quién eres, tus redes, código si te lo dieron"></textarea><input type="file" accept="image/*" onchange="pick(this)"><button class="b" onclick="sendReq()">Enviar formulario</button><p style="color:var(--rd)">${esc(err)}</p>`}</div>`;
- return inbox+`<div class="c"><h2>Editar perfil</h2><input id="pn" value="${esc(m.name)}"><textarea id="pb" rows="2" placeholder="Tu bio">${esc(m.bio)}</textarea><button class="b" onclick="sp()">Guardar</button></div>${form}<div class="c"><h2>Mis enlaces</h2>${(m.links||[]).map((k,i)=>`<div class="u row"><div class="f1"><b>${esc(k.t)}</b><div class="mu">${esc(k.u)}</div></div><button class="b g s" onclick="dl(${i})">Borrar</button></div>`).join('')}<input id="lt" placeholder="Título (ej. Instagram)"><input id="lu" placeholder="https://..."><button class="b" onclick="al()">Añadir enlace</button></div><div class="c" style="text-align:center">${av(m).replace('class="av"','class="av" style="margin:0 auto 8px;width:64px;height:64px"')}<h2>${nm(m)}</h2><p class="mu">${esc(m.bio)}</p>${(m.links||[]).map(k=>`<a class="lk" href="${esc(k.u)}" target="_blank" rel="noopener">${esc(k.t)}</a>`).join('')}</div>`}
+ const inbox=S.msgs.length?`<div class="c"><h2>Mensajes (${S.msgs.length})</h2>${S.msgs.map(x=>`<div class="u"><b>${esc(x.from)}</b> <span class="mu">${new Date(x.at).toLocaleString('es')}</span><br>${esc(x.text)}</div>`).join('')}</div>`:'';
+ const form=m.verified?`<div class="c vf"><h2>Verificación</h2><p class="mu">Tu cuenta ya está verificada.</p></div>`:`<div class="c vf" id="vform"><h2>Solicitar verificación</h2>${mine&&mine.st=='pending'?'<p class="mu">Tu solicitud está en revisión. Te avisaremos por mensaje.</p>':`${mine&&mine.st=='no'?'<p style="color:var(--rd)">Tu última solicitud fue rechazada. Puedes enviar otra.</p>':''}<label class="mu" for="fe">Correo</label><input id="fe" type="email" placeholder="Tu correo" value="${esc(m.email)}"><label class="mu" for="fi">Información</label><textarea id="fi" rows="3" placeholder="Información: quién eres, tus redes, código si te lo dieron"></textarea><label class="mu" for="ff">Foto (captura o imagen)</label><input id="ff" type="file" accept="image/*" onchange="pick(this)"><div id="fph" class="fph">${photo?'<img class="ph" src="'+photo+'" alt="">':''}</div><button class="b vf-send" type="button" onclick="sendReq()">Enviar formulario</button><p id="ferr" class="kerr" role="alert">${esc(err)}</p>`}</div>`;
+ return inbox+form+`<div class="c"><h2>Editar perfil</h2><input id="pn" value="${esc(m.name)}"><textarea id="pb" rows="2" placeholder="Tu bio">${esc(m.bio)}</textarea><button class="b" onclick="sp()">Guardar</button></div><div class="c"><h2>Mis enlaces</h2>${(m.links||[]).map((k,i)=>`<div class="u row"><div class="f1"><b>${esc(k.t)}</b><div class="mu">${esc(k.u)}</div></div><button class="b g s" onclick="dl(${i})">Borrar</button></div>`).join('')}<input id="lt" placeholder="Título (ej. Instagram)"><input id="lu" placeholder="https://..."><button class="b" onclick="al()">Añadir enlace</button></div><div class="c" style="text-align:center">${av(m).replace('class="av"','class="av" style="margin:0 auto 8px;width:64px;height:64px"')}<h2>${nm(m)}</h2><p class="mu">${esc(m.bio)}</p>${(m.links||[]).map(k=>`<a class="lk" href="${esc(k.u)}" target="_blank" rel="noopener">${esc(k.t)}</a>`).join('')}</div>`}
 function PT(){const T=[['users','Usuarios']];if(can('forms'))T.push(['forms','Formularios ('+S.reqs.filter(r=>r.st=='pending').length+')']);if(can('post'))T.push(['posts','Publicar']);if(can('keys'))T.push(['keys','Keys']);if(A()){T.push(['team','Trabajadores']);T.push(['hire','Contratar']);T.push(['ads','Anuncios']);T.push(['cts','Contactos']);T.push(['pay','Pagos'])}return T}
 function panel(){let h='';
  if(tab=='users'){h+=actBox()+`<div class="c"><h2>Usuarios (${S.users.length})</h2>`+S.users.map(u=>{let x='';if(u.id!=S.me.id&&u.role!='admin'){
   if(can('ban'))x+=u.banned?`<button class="b g s" onclick="unban('${u.id}')">Desbloquear</button>`:`<button class="b r s" onclick="ask('${u.id}','ban')">Bloquear</button>`;
   if(can('msg'))x+=`<button class="b g s" onclick="ask('${u.id}','msg')">Mensaje</button>`;
-  if(can('verify'))x+=`<button class="b g s" onclick="tv('${u.id}')">${u.verified?'Quitar ✓':'Verificar'}</button>`;
+  if(can('verify'))x+=`<button class="b g s" onclick="tv('${u.id}')">${u.verified?'Quitar verificado':'Verificar'}</button>`;
   if(can('pwd')&&u.id!='claude'&&u.email)x+=`<button class="b g s" onclick="pwr('${u.id}')">Cambiar contraseña</button>`;
   if(A())x+=`<button class="b g s" onclick="du('${u.id}')">Borrar</button>`}
   return `<div class="u"><div class="row">${av(u)}<div class="f1"><b>${nm(u)}</b>${u.banned?'<span class="tag">Bloqueado</span>':''}<div class="mu">${esc(u.email)}</div></div></div>${x}</div>`}).join('')+'</div>'}
@@ -495,7 +707,7 @@ function panel(){let h='';
  if(tab=='cts'&&A()){h+='<div class="c"><h2>Mensajes de contacto</h2>'+((S.cts||[]).map(c=>`<div class="u"><b>${esc(c.subject)}</b><div class="mu">${esc(c.name)} - ${esc(c.email)} - ${new Date(c.at).toLocaleString()}</div><p>${esc(c.message)}</p><a class="b g s" href="${mailto('contacto',c)}">Enviar por correo</a><button class="b r s" onclick="delCt('${c.id}')">Borrar</button></div>`).join('')||'<p class="mu">Sin mensajes.</p>')+'</div>'}
 
  if(tab=='keys'&&can('keys')){const kk=(S.keys||[]).slice().sort((a,b)=>a.day<b.day?1:-1);
-  h+=`<div class="c"><h2>Subir key del día</h2><input id="kd" type="date" value="${todayS()}"><input id="kk" placeholder="Key"><button class="b" onclick="kSave()">Guardar key</button><p class="mu">Si subes otra el mismo día, se actualiza.</p></div>`+'<div class="c"><h2>Keys subidas</h2>'+(kk.map(x=>`<div class="u"><b>${esc(x.day)}</b> · ${esc(x.key)} <span class="mu">${esc(x.byName||'')}</span><br><button class="b r s" onclick="kDel('${esc(x.day)}')">Borrar</button></div>`).join('')||'<p class="mu">Sin keys.</p>')+'</div>'}
+  h+=`<div class="c"><h2>Subir key del día</h2><label class="mu" for="kp">Dispositivo</label><select id="kp"><option value="and">Android y otros dispositivos</option><option value="ios">iPhone (Modo iOS)</option></select><input id="kd" type="date" value="${todayS()}"><input id="kk" placeholder="Key"><label class="mu" for="kh">Duración de la key</label><select id="kh">${[[1,'1 hora'],[3,'3 horas'],[6,'6 horas'],[12,'12 horas'],[24,'24 horas'],[48,'48 horas'],[72,'3 días'],[168,'7 días']].map(o=>`<option value="${o[0]}" ${o[0]==24?'selected':''}>${o[1]}</option>`).join('')}</select><button class="b" onclick="kSave()">Guardar key</button><p class="mu">Si subes otra el mismo día para el mismo dispositivo, se actualiza. Tu foto y tu nombre se muestran arriba de la key.</p></div>`+'<div class="c"><h2>Keys subidas</h2>'+(kk.map(x=>`<div class="u"><b>${esc(x.day)}</b>${x.key?`<div>Android: ${esc(x.key)} <span class="mu">${fmtDur(x.hrs||24)} - ${esc(x.byName||'')}</span><br><button class="b r s" onclick="kDel('${esc(x.day)}','and')">Borrar</button></div>`:''}${x.ios?`<div>iPhone: ${esc(x.ios)} <span class="mu">${fmtDur(x.iosHrs||24)} - ${esc(x.iosByName||'')}</span><br><button class="b r s" onclick="kDel('${esc(x.day)}','ios')">Borrar</button></div>`:''}</div>`).join('')||'<p class="mu">Sin keys.</p>')+'</div>'}
  return h}
 const mo=n=>'$'+Number(n||0).toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2}),tot=id=>{let e=0,p=0;(S.pays||[]).filter(m=>m.uid==id).forEach(m=>{if(m.kind=='earn')e+=m.amount;else p+=m.amount});return{e,p}},cardNo=id=>{let x=0;for(const c of String(id))x=(x*31+c.charCodeAt(0))>>>0;let d='';for(let i=0;i<12;i++){x=(x*1664525+1013904223)>>>0;d+=x%10}return 'LDG '+d.match(/.{4}/g).join(' ')};
 function cardView(){if(!isSt())return '';const t=tot(S.me.id),mine=(S.pays||[]).filter(m=>m.uid==S.me.id);return `<h2>Mi tarjeta</h2><div class="vc"><div class="vc-top"><b>BOOSTYLINK</b><span>${esc(S.me.puesto||(A()?'Jefe':'Trabajador'))}</span></div><div class="vc-num">${cardNo(S.me.id)}</div><div class="vc-bot"><span>${esc(S.me.name)}</span><span>Tarjeta interna</span></div></div><div class="amt"><div class="c"><span class="mu">Ganado</span><b>${mo(t.e)}</b></div><div class="c"><span class="mu">Pagado</span><b>${mo(t.p)}</b></div><div class="c"><span class="mu">Pendiente</span><b>${mo(t.e-t.p)}</b></div></div><p class="mu">Tarjeta interna de la plataforma. No es una tarjeta bancaria ni sirve para pagar.</p><div class="c"><h2>Movimientos</h2>`+(mine.map(m=>`<div class="u">${m.kind=='earn'?'Ganancia':'Pago realizado'} ${mo(m.amount)}<div class="mu">${esc(m.note||'')} ${new Date(m.at).toLocaleString()}</div></div>`).join('')||'<p class="mu">Aún no hay movimientos.</p>')+'</div>'}
@@ -504,7 +716,7 @@ function scrView(){let h='<h2>Scripts</h2>';
  h+='<div class="c"><h2>Subir un script</h2><input id="st" placeholder="Título"><input id="sl" placeholder="Enlace de YouTube (https://...)"><textarea id="sx" rows="6" placeholder="Pega el script aquí"></textarea><button class="b" onclick="addS()">Publicar script</button></div>';
  return h+((S.scr||[]).map(s=>{const k=ck[s.id]||[0,0],ok=k[0]&&k[1];return `<div class="c"><h2>${esc(s.title)}</h2>${s.byName?'<p class="mu">por '+esc(s.byName)+'</p>':''}`+(ok?`<textarea id="t_${s.id}" rows="8" readonly>${esc(s.text)}</textarea><button class="b" onclick="cp('${s.id}')">Copiar</button><button class="b g" onclick="dw('${s.id}')">Descargar</button>`:`<p class="mu">Completa los pasos para desbloquear el script:</p><a class="b s" href="${esc(s.link)}" target="_blank" rel="noopener">Abrir enlace</a><p><label><input type="checkbox" ${k[0]?'checked':''} onchange="ckk('${s.id}',0,this.checked)">Me suscribí</label></p><p><label><input type="checkbox" ${k[1]?'checked':''} onchange="ckk('${s.id}',1,this.checked)">Le di like</label></p>`)+(can('post')||s.by==S.me.id?`<button class="b r s" onclick="delS('${s.id}')">Borrar</button>`:'')+'</div>'}).join('')||'<p class="mu">Aún no hay scripts.</p>')}
 function actBox(){if(!act)return'';const u=S.users.find(x=>x.id==act.id)||{};return `<div class="c"><h2>${act.t=='ban'?'Bloquear a ':'Mensaje para '}${esc(u.name)}</h2><textarea id="am" rows="3" placeholder="${act.t=='ban'?'Motivo: lo verá el usuario al entrar':'Escribe el mensaje'}"></textarea>${A()?'<p><label><input type="checkbox" id="ac">Hacerlo como Claude</label></p>':''}<button class="b ${act.t=='ban'?'r':''}" onclick="doAct()">${act.t=='ban'?'Bloquear cuenta':'Enviar mensaje'}</button><button class="b g" onclick="cancelAct()">Cancelar</button></div>`}
-const run=async f=>{try{err='';await f()}catch(e){err=e.message;alert('Error: '+e.message)}};
+const run=async f=>{try{err='';await f()}catch(e){err=e.message;alert('Error: '+e.message);window.blBot&&blBot.trigger(e.message)}};
 const MAIL={to:'parraraul607@gmail.com',emailjs:{service:'',template:'',key:''}};
 const plantilla=(t,d)=>{const L=t=='contacto'?[['Nombre',d.name],['Correo',d.email],['Asunto',d.subject],['Mensaje',d.message]]:[['Nombre',d.name],['Correo',d.email],['Informacion',d.info],['Foto','Ver en el panel, apartado Formularios']];return{asunto:t=='contacto'?'Nuevo mensaje de contacto: '+(d.subject||''):'Nueva solicitud de verificacion: '+(d.name||''),cuerpo:'Boostylink - '+(t=='contacto'?'Mensaje de contacto':'Solicitud de verificacion')+'\n\n'+L.map(x=>x[0]+': '+(x[1]||'-')).join('\n')+'\n\nFecha: '+new Date(d.at||Date.now()).toLocaleString('es')}};
 const mailto=(t,d)=>{const p=plantilla(t,d);return 'mailto:'+MAIL.to+'?subject='+encodeURIComponent(p.asunto)+'&body='+encodeURIComponent(p.cuerpo)};
@@ -530,8 +742,8 @@ const W={addPay:()=>{const g=i=>document.getElementById(i),u=g('pg_u').value,a=N
  sp:()=>run(()=>updateDoc(doc(db,'users',S.me.id),{name:document.getElementById('pn').value||S.me.name,bio:document.getElementById('pb').value})),
  al:()=>{const t=lt.value.trim(),u=lu.value.trim();if(!t||!/^https?:\/\//.test(u))return;run(()=>updateDoc(doc(db,'users',S.me.id),{links:[...(S.me.links||[]),{t,u}]}))},
  dl:i=>run(()=>updateDoc(doc(db,'users',S.me.id),{links:S.me.links.filter((_,j)=>j!=i)})),
- pick:el=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7)};im.src=r.result};r.readAsDataURL(f)},
- sendReq:()=>{const e=fe.value.trim(),i=fi.value.trim();if(!photo||e.indexOf('@')<1||!i){err='Falta foto, correo o información';return draw()}run(async()=>{await addDoc(collection(db,'reqs'),{uid:S.me.id,name:S.me.name,email:e,info:i,photo,st:'pending',at:Date.now()});enviarCorreo('form',{name:S.me.name,email:e,info:i,at:Date.now()});photo=null})},
+ pick:el=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);const h=document.getElementById('fph');if(h)h.innerHTML='<img class="ph" src="'+photo+'" alt="">'};im.src=r.result};r.readAsDataURL(f)},
+ sendReq:()=>{const e=fe.value.trim(),i=fi.value.trim(),x=document.getElementById('ferr');if(!photo||e.indexOf('@')<1||!i){const t='Falta '+(!photo?'la foto':e.indexOf('@')<1?'un correo válido':'la información')+'.';if(x)x.textContent=t;window.blBot&&blBot.tip('form','¿Te ayudo con el formulario de verificación?','Para verificar tu cuenta: escribe tu correo, tu información y sube una foto. Luego toca Enviar formulario.');return}run(async()=>{await addDoc(collection(db,'reqs'),{uid:S.me.id,name:S.me.name,email:e,info:i,photo,st:'pending',at:Date.now()});enviarCorreo('form',{name:S.me.name,email:e,info:i,at:Date.now()});photo=null;alert('Formulario enviado. Te avisaremos por mensaje.')})},
  ask:(id,t)=>{act={id,t};draw();scrollTo(0,0)},
  doAct:()=>{const t=am.value.trim(),a=act,e=document.getElementById('ac'),c=!!(A()&&e&&e.checked);if(a.t=='msg'&&!t)return;run(async()=>{if(a.t=='ban')await updateDoc(doc(db,'users',a.id),{banned:true,banMsg:(t||'Tu cuenta fue bloqueada por no cumplir las normas de la página.')+(c?' — Claude':'')});else await addDoc(collection(db,'messages'),{to:a.id,from:c?'Claude':S.me.name,text:t,at:Date.now()});act=null})},
  unban:id=>run(()=>updateDoc(doc(db,'users',id),{banned:false,banMsg:''})),
@@ -540,7 +752,7 @@ const W={addPay:()=>{const g=i=>document.getElementById(i),u=g('pg_u').value,a=N
  sr:(id,r)=>{const e=document.getElementById('pu'),pu=e?e.value:'Trabajador';return run(()=>updateDoc(doc(db,'users',id),r=='staff'?{role:r,perms:allP(),puesto:pu}:{role:r,puesto:''}))},
  tp:(id,p,v)=>run(()=>updateDoc(doc(db,'users',id),{['perms.'+p]:v})),
  addClaude:()=>run(()=>setDoc(doc(db,'users','claude'),{name:'Claude',email:'claude@boostylink',photo:'',bio:'Trabajador de Boostylink',links:[],verified:true,role:'staff',perms:allP(),banned:false,banMsg:'',at:Date.now()})),
- rv:(id,ok)=>{const r=S.reqs.find(x=>x.id==id);run(async()=>{await updateDoc(doc(db,'reqs',id),{st:ok?'ok':'no'});if(ok)await updateDoc(doc(db,'users',r.uid),{verified:true});await addDoc(collection(db,'messages'),{to:r.uid,from:S.me.name,text:ok?'Tu solicitud de verificación fue aprobada ✓':'Tu solicitud de verificación fue rechazada.',at:Date.now()})})},
+ rv:(id,ok)=>{const r=S.reqs.find(x=>x.id==id);run(async()=>{await updateDoc(doc(db,'reqs',id),{st:ok?'ok':'no'});if(ok)await updateDoc(doc(db,'users',r.uid),{verified:true});await addDoc(collection(db,'messages'),{to:r.uid,from:S.me.name,text:ok?'Tu solicitud de verificación fue aprobada.':'Tu solicitud de verificación fue rechazada.',at:Date.now()})})},
  pp:()=>{const t=pt.value.trim();if(!t)return;const c=document.getElementById('as')&&as.value=='claude',n=c?'Claude':S.me.name,ro=c?'staff':S.me.role;run(async()=>{await addDoc(collection(db,'posts'),{by:c?'claude':S.me.id,byName:n,byRole:ro,text:t,at:Date.now()})})}};
 Object.assign(window,W);
 
@@ -549,39 +761,114 @@ const EJS={service:'service_tosyp76',template:'template_e8ikc9f',key:'BVW0RLvf3Y
 async function kNotify(d){if(!EJS.keyTemplate)return alert('Key guardada. Para avisar por correo pega el ID de tu 2ª plantilla de EmailJS en EJS.keyTemplate.');const L=(S.users||[]).filter(u=>u.email&&!u.banned);if(!L.length||!confirm('Key guardada. ¿Avisar por correo a '+L.length+' usuarios? (EmailJS gratis: 200 correos al mes)'))return;let ok=0;for(const u of L){try{const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJS.service,template_id:EJS.keyTemplate,user_id:EJS.key,template_params:{to_email:u.email,to_name:u.name||'Usuario',day:d,site_url:'https://xodos-blip.github.io/boostylink/#key'}})});if(r.ok)ok++}catch(e){}await new Promise(r=>setTimeout(r,1100))}alert('Avisos enviados: '+ok+' de '+L.length)}
 function mailWelcome(u){if(!EJS.service||!EJS.template||!EJS.key||!u.email)return;fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:EJS.service,template_id:EJS.template,user_id:EJS.key,template_params:{to_email:u.email,to_name:u.displayName||pendName||'Usuario',email:u.email,name:u.displayName||pendName||'Usuario'}})}).then(r=>r.text().then(t=>{if(r.ok){try{localStorage.setItem('blm_'+u.uid,'1')}catch(e){}}else console.warn('EmailJS:',r.status,t)})).catch(e=>console.warn('EmailJS:',e))}
 const todayS=()=>new Date().toLocaleDateString('en-CA');
-let KG={day:todayS(),key:null,cfg:{},fb:null,step:0,sig:'',ytok:false,run:0,uid:null},tI=0,tSig='';
-try{const sv=JSON.parse(localStorage.getItem('blkg')||'{}');if(sv.day==KG.day){KG.step=sv.step||0;KG.uid=sv.uid}}catch(e){}
+// ---- Deteccion de dispositivo: el Modo iOS es solo para iPhone ----
+const UA=navigator.userAgent||'',PF=navigator.platform||'';
+const IS_IPHONE=!/iPad|iPod/i.test(UA)&&(/iPhone/i.test(UA)||PF==='iPhone'||(PF==='MacIntel'&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<500));
+window.BL_IOS=IS_IPHONE;
+const IC=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const IPH=[['iPhone 17',['iPhone 17','iPhone Air','iPhone 17 Pro','iPhone 17 Pro Max']],['iPhone 16',['iPhone 16e','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max']],['iPhone 15',['iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max']],['iPhone 14',['iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max']],['iPhone 13',['iPhone 13 mini','iPhone 13','iPhone 13 Pro','iPhone 13 Pro Max']],['iPhone 12',['iPhone 12 mini','iPhone 12','iPhone 12 Pro','iPhone 12 Pro Max']],['iPhone 11',['iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max']],['iPhone X',['iPhone X','iPhone XR','iPhone XS','iPhone XS Max']],['iPhone 8 y anteriores',['iPhone 8','iPhone 8 Plus','iPhone 7','iPhone 7 Plus','iPhone 6s','iPhone 6s Plus']],['iPhone SE',['iPhone SE (1.ª gen)','iPhone SE (2.ª gen)','iPhone SE (3.ª gen)']],['Otro',['Otro modelo de iPhone']]];
+
+let KG={day:todayS(),kd:null,key:null,cfg:{},fb:null,step:0,sig:'',uid:null,model:'',ios:IS_IPHONE,ld:false,xp:0},tI=0,tSig='';
+try{const sv=JSON.parse(localStorage.getItem('blkg')||'{}');if(sv.day==KG.day&&!!sv.ios==IS_IPHONE){KG.step=sv.step||0;KG.uid=sv.uid}}catch(e){}
+try{KG.model=localStorage.getItem('blmodel')||''}catch(e){}
 fetch('keys.json?v='+Date.now()).then(r=>r.json()).then(j=>{KG.fb=j;KG.sig='';kgDraw()}).catch(()=>{});
-function kgSubs(){subs.push(onSnapshot(doc(db,'keys',KG.day),s=>{KG.key=s.exists()?s.data().key:null;KG.sig='';kgDraw()},()=>{KG.key=null;KG.sig='';kgDraw()}));subs.push(onSnapshot(doc(db,'config','keygen'),s=>{KG.cfg=s.exists()?s.data():{};KG.sig='';kgDraw()},()=>{}))}
+function kgSubs(){subs.push(onSnapshot(doc(db,'keys',KG.day),s=>{KG.kd=s.exists()?s.data():null;KG.key=KG.kd?KG.kd.key:null;KG.ld=true;KG.sig='';kgDraw()},()=>{KG.kd=null;KG.key=null;KG.ld=true;KG.sig='';kgDraw()}));subs.push(onSnapshot(doc(db,'config','keygen'),s=>{KG.cfg=s.exists()?s.data():{};KG.sig='';kgDraw()},()=>{}))}
+
+// ---- Datos de la key segun el dispositivo ----
+const p2=n=>String(n).padStart(2,'0'),hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)};
+const fmtDur=h=>{h=Number(h)||24;if(h<1)return Math.round(h*60)+' minutos';if(h==1)return '1 hora';if(h>=48&&h%24==0)return (h/24)+' días';return h+' horas'};
+const endDay=()=>{const e=new Date();e.setHours(24,0,0,0);return +e};
+const expOf=x=>x.at?x.at+x.hrs*36e5:endDay();
+function kgData(){const d=KG.kd||{},fb=KG.fb||{};
+ if(KG.ios){const k=d.ios||(fb.ios&&fb.ios[KG.day])||'';return{key:k,name:d.iosByName||'',photo:d.iosByPhoto||'',at:d.ios?(d.iosAt||0):0,hrs:d.iosHrs||24}}
+ const k=d.key||(fb.keys&&fb.keys[KG.day])||'';return{key:k,name:d.byName||'',photo:d.byPhoto||'',at:d.key?(d.at||0):0,hrs:d.hrs||24}}
+
+// ---- Cabecera triangular: foto, quien subio la key y cuanto dura ----
+function triHtml(x,exp){const who=x.name||(x.key?'Equipo Boostylink':'Sin asignar'),letter=x.name?x.name.trim()[0].toUpperCase():'B';
+ const av=x.photo?`<img src="${esc(x.photo)}" alt="Foto de ${esc(who)}" referrerpolicy="no-referrer">`:`<span>${esc(letter)}</span>`;
+ const dl=x.key?(x.at?fmtDur(x.hrs):'Hasta fin del día'):'Sin definir';
+ return `<div class="tri"><svg class="tri-l" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 24L23 80"/><path d="M50 24L77 80"/><path class="dsh" d="M23 80L77 80"/></svg>
+<div class="tri-a"><div class="tri-av">${av}</div></div>
+<div class="tri-n tri-nl"><small>Subida por</small><b>${esc(who)}</b></div>
+<div class="tri-n tri-nr"><small>Duración de la key</small><b>${esc(dl)}</b><em id="triRem" data-exp="${x.key?expOf(x):0}"></em></div></div>`}
+function triTick(){const e=document.getElementById('triRem');if(!e)return;const t=+e.dataset.exp;if(!t){e.textContent='';return}const l=t-Date.now();if(l>0){e.textContent='Restan '+hms(l);e.classList.remove('xp')}else{e.textContent='Expirada';e.classList.add('xp');if(!KG.xp){KG.xp=1;KG.sig='';kgDraw()}}}
+
+// ---- Piezas visuales ----
+const ringHtml=t=>`<div class="rgw"><svg class="rg" viewBox="0 0 124 124" aria-hidden="true"><circle class="rg-b" cx="62" cy="62" r="54"/><circle id="rgP" class="rg-p" cx="62" cy="62" r="54" transform="rotate(-90 62 62)"/></svg><div class="rg-t" id="rgT">${t}</div></div>`;
+const stgHtml=a=>'<ul class="stg">'+a.map((t,i)=>`<li id="sg${i}"><span class="sd"></span>${t}</li>`).join('')+'</ul>';
+const RC=339.29;
+
+// ---- Tutorial (cambia segun el dispositivo) ----
 const TUT=[['Bienvenido a Boostylink','Boostylink es una plataforma con herramientas, scripts, servicios y novedades. Este tutorial te explica todo en pocos pasos. Toca Próximo para avanzar.'],
 ['Paso 1: inicia sesión con Google','Para ver los scripts, los servicios y generar tu key es obligatorio iniciar sesión con tu cuenta de Google. Es gratis y toma segundos: toca el botón Acceso o el botón del último paso.'],
 ['Paso 2: conoce el menú','Dentro de tu cuenta tienes: Mi página (tu perfil), Novedades (anuncios), Servicios (monedas de juego) y Scripts (los que sube la comunidad).'],
-['Paso 3: Generar key','Entra a la sección Generar key y toca el botón Generar key. Cada día hay una key nueva, así que vuelve diario.'],
-['Paso 4: completa la gacha','Para ver la key debes completar la gacha: primero espera 10 segundos con el contador. Cuando termine, el botón se pone verde y aparece Continuar.'],
-['Paso 5: gira y copia tu key','Toca Continuar, gira la cápsula y se revelará tu key del día. Toca Copiar y úsala donde la necesites. Mañana habrá otra distinta.'],
-['Paso 6: scripts','En Scripts abre el enlace del video, marca que te suscribiste y que diste like, y se desbloquea el texto para copiarlo o descargarlo. ¡Listo, ya sabes todo!']];
+['Paso 3: Generar key','Entra a la sección Generar key y toca el botón Generar key. Arriba verás quién subió la key y cuánto tiempo dura. Cada día hay una key nueva, así que vuelve diario.'],
+IS_IPHONE?['Paso 4: elige tu iPhone','Estás en Modo iOS. Selecciona el modelo de tu iPhone, toca Continuar y espera a que termine la verificación del dispositivo.']:['Paso 4: completa la verificación','Para ver la key debes completar la verificación: primero espera 10 segundos con el contador. Cuando termine, el botón se pone verde y aparece Continuar.'],
+IS_IPHONE?['Paso 5: mantén presionado y copia','Mantén presionado el círculo durante 2 segundos y se revelará tu key. Toca Copiar y úsala donde la necesites.']:['Paso 5: verifica y copia tu key','Toca Continuar, espera a que termine la verificación y se revelará tu key del día. Toca Copiar y úsala donde la necesites.'],
+['Paso 6: scripts','En Scripts abre el enlace del video, marca que te suscribiste y que diste like, y se desbloquea el texto para copiarlo o descargarlo. Listo, ya sabes todo.']];
 function tutDraw(){const E=document.getElementById('tutBox');if(!E)return;const m=S.me,sg=tI+'|'+!!m;if(sg==tSig)return;tSig=sg;const L=tI==TUT.length-1;
  E.innerHTML=`<div class="c"><p class="tstep">PASO ${tI+1} DE ${TUT.length}</p><h2>${TUT[tI][0]}</h2><p class="mu" style="font-size:16px">${TUT[tI][1]}</p>`+(L?(m?'<a class="b" href="#key">Ir a Generar key</a>':'<button class="b" onclick="login()">Iniciar sesión con Google</button>'):'<button class="b" onclick="tutN(1)">Próximo</button>')+(tI?'<button class="b g" onclick="tutN(-1)">Atrás</button>':'')+'</div>'}
+
+// ---- Generador de key ----
+function kgResult(x,exp){
+ if(!x.key)return `<div class="c kc"><div class="kic">${IC('clock')}</div><h2>Aún no hay key ${KG.ios?'para iPhone ':''}de hoy</h2><p class="mu">Vuelve más tarde, el equipo la sube pronto.</p></div>`;
+ if(exp)return `<div class="c kc"><div class="kic bad">${IC('clock')}</div><h2>Esta key ya expiró</h2><p class="mu">Espera a que el equipo suba una nueva.</p></div>`;
+ return `<div class="c kc"><div class="kic ok">${IC('check')}</div><h2>${KG.ios?'Tu key para iPhone':'Tu key de hoy'}</h2><input class="keyv" id="kv" readonly value="${esc(x.key)}"><button class="b cpd" onclick="kgCopy(this)">Copiar</button><p class="mu">Cuando expire, el equipo subirá una nueva.</p></div>`}
 function kgDraw(){tutDraw();const E=document.getElementById('keyBox');if(!E)return;const m=S.me;
+ window.blCtx={logged:!!m,step:KG.step};
  if(m&&KG.uid!=m.id){KG.uid=m.id;KG.step=0}
- const k=KG.key||(KG.fb&&KG.fb.keys&&KG.fb.keys[KG.day])||'',ch=KG.cfg.channel||(KG.fb&&KG.fb.channel)||'UCAp3HCOsJ7ygtLlahR0HMzQ',sg=[m&&m.id,m&&m.banned,KG.step,k,ch].join('|');if(sg==KG.sig)return;KG.sig=sg;
- if(!m)return E.innerHTML='<div class="c"><div class="cap">🔑</div><h2>Tu key de hoy</h2><p class="mu">Inicia sesión con Google para generarla.</p><button class="b" onclick="login()">Generar key</button></div>';
+ const x=kgData(),exp=!!(x.key&&expOf(x)<Date.now()),ch=KG.cfg.channel||(KG.fb&&KG.fb.channel)||'',sg=[m&&m.id,m&&m.banned,KG.step,x.key,x.name,x.photo,x.at,x.hrs,KG.model,KG.ld,ch,exp].join('|');
+ if(sg==KG.sig)return;KG.sig=sg;KG.xp=exp?1:0;
+ clearInterval(KG.ti);clearInterval(KG.vi);clearInterval(KG.hi);clearInterval(KG.tk);
+ if(!m)return E.innerHTML=`<div class="c kc"><div class="kic">${IC('key')}</div><h2>Tu key de hoy</h2><p class="mu">Inicia sesión con Google para generarla.</p><button class="b" onclick="login()">Generar key</button></div>`;
  if(m.banned)return E.innerHTML='<div class="c"><p class="mu">Tu cuenta está bloqueada.</p></div>';
- if(KG.step==0)E.innerHTML='<div class="c"><div class="cap">🎁</div><h2>Key de hoy</h2><p class="mu">Completa la gacha para ver tu key.</p><button class="b" onclick="kgGo(1)">Generar key</button></div>';
- else if(KG.step==1){E.innerHTML='<div class="c"><p class="tstep">GACHA · PASO 1 DE 2</p><h2>Espera 10 segundos</h2><p class="mu">Cuando termine el contador, el botón se pondrá verde.</p><div id="kgT" class="keyv" style="font-size:44px;margin:14px 0">0:10</div><button id="kgCont" class="b g" disabled>Espera para continuar</button></div>';kgTimer()}
- else if(KG.step==2)E.innerHTML='<div class="c"><p class="tstep">GACHA · PASO 2 DE 2</p><div id="cap" class="cap">🥚</div><h2>Gira la cápsula</h2><button class="b" onclick="kgSpin()">Girar</button></div>';
- else E.innerHTML=k?`<div class="c"><div class="cap">🎉</div><h2>Tu key de hoy</h2><input class="keyv" id="kv" readonly value="${esc(k)}"><button class="b" onclick="kgCopy()">Copiar</button><p class="mu">Mañana habrá una nueva.</p></div>`:'<div class="c"><div class="cap">⏳</div><h2>Aún no hay key de hoy</h2><p class="mu">Vuelve más tarde, el equipo la sube pronto.</p></div>'}
+ const head=(KG.ios?`<div class="kmode">${IC('phone')}<span>Modo iOS</span><i></i><span>${esc(KG.model||'iPhone')}</span></div>`:'')+triHtml(x,exp);
+ const inFlow=KG.ld&&x.key&&!exp&&KG.step<3;
+ let h;
+ if(!KG.ld&&KG.step==0)h=`<div class="c kc"><div class="kic">${IC('key')}</div><h2>Cargando</h2><p class="mu">Preparando tu key...</p></div>`;
+ else if(!inFlow)h=kgResult(x,exp);
+ else if(KG.step==0)h=KG.ios
+  ?`<div class="c kc"><p class="tstep">PASO 1 DE 3</p><div class="kic">${IC('phone')}</div><h2>Selecciona tu iPhone</h2><p class="mu">El Modo iOS funciona en todos los modelos de iPhone.</p><select id="kgM" class="kmodel" aria-label="Modelo de iPhone"><option value="">Elige tu modelo</option>${IPH.map(g=>`<optgroup label="${esc(g[0])}">`+g[1].map(n=>`<option ${KG.model==n?'selected':''}>${esc(n)}</option>`).join('')+'</optgroup>').join('')}</select><button class="b" onclick="kgModel()">Continuar</button><p id="kgE" class="kerr" role="alert"></p></div>`
+  :`<div class="c kc"><div class="kic">${IC('key')}</div><h2>Key de hoy</h2><p class="mu">Completa la verificación para ver tu key.</p><button class="b" onclick="kgGo(1)">Generar key</button></div>`;
+ else if(KG.step==1)h=KG.ios
+  ?`<div class="c kc"><p class="tstep">PASO 2 DE 3</p><h2>Verificando tu dispositivo</h2>${ringHtml('0%')}${stgHtml(['Detectando tu iPhone','Validando tu sesión','Sincronizando tu key'])}</div>`
+  :`<div class="c kc"><p class="tstep">PASO 1 DE 2</p><h2>Espera 10 segundos</h2>${ringHtml('10')}<p class="mu">Cuando termine el contador, el botón se pondrá verde.</p><button id="kgCont" class="b g" disabled>Espera para continuar</button></div>`;
+ else h=KG.ios
+  ?`<div class="c kc"><p class="tstep">PASO 3 DE 3</p><h2>Mantén presionado para revelar</h2><button type="button" id="hdB" class="hold" aria-label="Mantén presionado para revelar tu key" onpointerdown="kgHS(event)" onpointerup="kgHE()" onpointerleave="kgHE()" onpointercancel="kgHE()" oncontextmenu="return false" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();kgGo(3)}"><svg class="rg" viewBox="0 0 124 124" aria-hidden="true"><circle class="rg-b" cx="62" cy="62" r="54"/><circle id="hdP" class="rg-p" cx="62" cy="62" r="54" transform="rotate(-90 62 62)"/></svg><span class="hi">${IC('lock')}</span></button><p class="mu">Mantén el dedo sobre el círculo durante 2 segundos.</p></div>`
+  :`<div class="c kc"><p class="tstep">PASO 2 DE 2</p><h2>Verificando tu solicitud</h2>${ringHtml('0%')}${stgHtml(['Comprobando tu sesión','Validando la solicitud','Preparando tu key'])}</div>`;
+ E.innerHTML=head+h;triTick();KG.tk=setInterval(triTick,1000);
+ if(inFlow){if(KG.ios&&KG.step==1)kgVerify(8000,()=>kgGo(2));else if(!KG.ios&&KG.step==1)kgTimer();else if(!KG.ios&&KG.step==2)kgVerify(6000,()=>kgGo(3))}}
 function kgTimer(){let end=0;try{const t=JSON.parse(localStorage.getItem('blkgt')||'{}');if(t.day==KG.day&&t.uid==KG.uid)end=t.end}catch(e){}
  if(!end){end=Date.now()+10000;try{localStorage.setItem('blkgt',JSON.stringify({day:KG.day,uid:KG.uid,end}))}catch(e){}}
- clearInterval(KG.ti);const tick=()=>{const t=document.getElementById('kgT'),b=document.getElementById('kgCont');if(!t||!b){clearInterval(KG.ti);return}const l=Math.max(0,Math.ceil((end-Date.now())/1000));t.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');if(!l){clearInterval(KG.ti);b.className='b ok';b.disabled=false;b.textContent='Continuar ✓';b.onclick=()=>kgGo(2)}};tick();KG.ti=setInterval(tick,1000)}
+ clearInterval(KG.ti);const P=document.getElementById('rgP');
+ const tick=()=>{const t=document.getElementById('rgT'),b=document.getElementById('kgCont');if(!P||!t||!b||!document.body.contains(P)){clearInterval(KG.ti);return}const l=Math.max(0,(end-Date.now())/1000);P.style.strokeDashoffset=RC*Math.min(1,l/10);t.textContent=Math.ceil(l);if(!l){clearInterval(KG.ti);b.className='b ok';b.disabled=false;b.textContent='Continuar';b.onclick=()=>kgGo(2)}};tick();KG.ti=setInterval(tick,200)}
+function kgVerify(ms,next){const t0=Date.now(),P=document.getElementById('rgP'),T=document.getElementById('rgT'),L=[0,1,2].map(i=>document.getElementById('sg'+i));clearInterval(KG.vi);
+ const f=()=>{if(!P||!document.body.contains(P)){clearInterval(KG.vi);return}const p=Math.min(1,(Date.now()-t0)/ms),si=Math.min(2,Math.floor(p*3));P.style.strokeDashoffset=RC*(1-p);T.textContent=Math.floor(p*100)+'%';L.forEach((e,i)=>{if(e)e.className=p>=1||i<si?'dn':i==si?'on':''});if(p>=1){clearInterval(KG.vi);setTimeout(next,450)}};f();KG.vi=setInterval(f,80)}
 const KW={tutN:d=>{tI=Math.max(0,Math.min(TUT.length-1,tI+d));tutDraw()},
- kgGo:n=>{KG.step=n;try{localStorage.setItem('blkg',JSON.stringify({day:KG.day,uid:KG.uid,step:n}))}catch(e){}KG.sig='';kgDraw()},
- kgSpin:()=>{const c=document.getElementById('cap');c.classList.add('shake');setTimeout(()=>{c.classList.remove('shake');c.textContent='✨';setTimeout(()=>kgGo(3),700)},2200)},
- kgCopy:()=>{const e=document.getElementById('kv');navigator.clipboard?navigator.clipboard.writeText(e.value).then(()=>alert('Copiado'),()=>{e.select();document.execCommand('copy')}):(e.select(),document.execCommand('copy'),alert('Copiado'))},
- kSave:()=>{const d=kd.value,k=kk.value.trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!k)return alert('Elige fecha y escribe la key');run(async()=>{await setDoc(doc(db,'keys',d),{key:k,day:d,at:Date.now(),by:S.me.id,byName:S.me.name});await kNotify(d)})},
- kDel:d=>confirm('¿Borrar la key de '+d+'?')&&run(()=>deleteDoc(doc(db,'keys',d))),
+ kgGo:n=>{KG.step=n;try{localStorage.setItem('blkg',JSON.stringify({day:KG.day,uid:KG.uid,step:n,ios:IS_IPHONE}))}catch(e){}KG.sig='';kgDraw()},
+ kgModel:()=>{const v=(document.getElementById('kgM')||{}).value,e=document.getElementById('kgE');if(!v){if(e)e.textContent='Elige el modelo de tu iPhone para continuar.';return}KG.model=v;try{localStorage.setItem('blmodel',v)}catch(x){}kgGo(1)},
+ kgHS:e=>{if(e&&e.preventDefault)e.preventDefault();const P=document.getElementById('hdP'),b=document.getElementById('hdB');if(!P)return;if(b)b.classList.add('on');clearInterval(KG.hi);P.style.transition='none';const t0=Date.now();KG.hi=setInterval(()=>{const p=Math.min(1,(Date.now()-t0)/1800);P.style.strokeDashoffset=RC*(1-p);if(p>=1){clearInterval(KG.hi);try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}kgGo(3)}},30)},
+ kgHE:()=>{clearInterval(KG.hi);const P=document.getElementById('hdP'),b=document.getElementById('hdB');if(b)b.classList.remove('on');if(P){P.style.transition='stroke-dashoffset .25s';P.style.strokeDashoffset=RC}},
+ kgCopy:b=>{const e=document.getElementById('kv');if(!e)return;const done=()=>{if(b){const t=b.textContent;b.textContent='Copiado';setTimeout(()=>{b.textContent=t},1600)}};const fb=()=>{e.focus();e.select();try{e.setSelectionRange(0,99999)}catch(x){}let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(ok)done();else window.blBot&&blBot.tip('copy','No se pudo copiar automáticamente.','Mantén presionada la key y elige Copiar en el menú de tu teléfono.')};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e.value).then(done,fb):fb()},
+ kSave:()=>{const g=i=>document.getElementById(i),d=g('kd').value,k=g('kk').value.trim(),pf=g('kp').value,h=Number(g('kh').value)||24;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!k)return alert('Elige fecha y escribe la key');const ph=S.me.photo&&String(S.me.photo).length<600?S.me.photo:'',t=Date.now();const base=pf=='ios'?{ios:k,iosHrs:h,iosAt:t,iosBy:S.me.id,iosByName:S.me.name,iosByPhoto:ph}:{key:k,hrs:h,at:t,by:S.me.id,byName:S.me.name,byPhoto:ph};run(async()=>{await setDoc(doc(db,'keys',d),{day:d,...base},{merge:true});await kNotify(d)})},
+ kDel:(d,p)=>confirm('¿Borrar la key '+(p=='ios'?'de iPhone ':'')+'de '+d+'?')&&run(()=>updateDoc(doc(db,'keys',d),p=='ios'?{ios:deleteField(),iosHrs:deleteField(),iosAt:deleteField(),iosBy:deleteField(),iosByName:deleteField(),iosByPhoto:deleteField()}:{key:deleteField(),hrs:deleteField(),at:deleteField(),by:deleteField(),byName:deleteField(),byPhoto:deleteField()})),
  kCh:()=>run(()=>setDoc(doc(db,'config','keygen'),{channel:kc.value.trim(),at:Date.now()}))};
 Object.assign(window,KW);
+
+// ---- Usuarios activos (presencia en tiempo real) ----
+const PR={docs:[],ok:false,w:false,unsub:null,user:null};
+const prId=()=>{let v='';try{v=sessionStorage.getItem('blpid')||''}catch(e){}if(!v){v='v_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);try{sessionStorage.setItem('blpid',v)}catch(e){}}return v};
+const prKey=()=>PR.user?PR.user.uid:prId(),prLive=d=>Date.now()-(d.at||0)<100000;
+async function prPing(){if(document.visibilityState!=='visible')return;const u=PR.user,n0=u?((S.me&&S.me.name)||u.displayName||'Usuario'):'',ph=u?((S.me&&S.me.photo)||u.photoURL||''):'';try{await setDoc(doc(db,'presence',prKey()),{at:Date.now(),anon:!u,name:String(n0).slice(0,60),photo:/^https?:/.test(ph)&&ph.length<500?ph:''});PR.w=true}catch(e){PR.w=false}}
+function prSub(){if(PR.unsub)PR.unsub();PR.unsub=onSnapshot(query(collection(db,'presence'),where('at','>',Date.now()-3600000)),s=>{PR.docs=s.docs.map(d=>({id:d.id,...d.data()}));PR.ok=true;prRender()},()=>{PR.ok=false;prRender()})}
+function prRender(){const b=document.getElementById('liveBtn'),pop=document.getElementById('livePop');if(!b||!pop)return;if(!PR.ok){b.hidden=true;pop.hidden=true;return}
+ const me=prKey(),L=PR.docs.filter(prLive);if(PR.w&&!L.some(d=>d.id==me))L.push({id:me,anon:!PR.user,name:PR.user?((S.me&&S.me.name)||PR.user.displayName||'Usuario'):'',photo:PR.user?(PR.user.photoURL||''):'',at:Date.now()});
+ const us=L.filter(d=>!d.anon).sort((a,c)=>(c.id==me)-(a.id==me)),vs=L.length-us.length;window.blLive=L.length;b.hidden=false;document.getElementById('liveN').textContent=L.length;
+ pop.innerHTML='<h4>Activos ahora ('+L.length+')</h4>'+(PR.user?us.map(d=>'<div class="lu"><span class="lav">'+(d.photo?'<img src="'+esc(d.photo)+'" alt="" referrerpolicy="no-referrer">':esc((d.name||'?')[0].toUpperCase()))+'</span><span>'+esc(d.name||'Usuario')+'</span>'+(d.id==me?'<em>Tú</em>':'')+'</div>').join('')+(vs?'<p style="margin-top:8px">+ '+vs+(vs==1?' visitante':' visitantes')+'</p>':''):'<p>Inicia sesión para ver quién está activo. Hay '+L.length+' '+(L.length==1?'persona':'personas')+' en la página ahora.</p>')}
+onAuthStateChanged(auth,u=>{const old=PR.user&&PR.user.uid;PR.user=u;if(!u&&old)deleteDoc(doc(db,'presence',old)).catch(()=>{});if(u)deleteDoc(doc(db,'presence',prId())).catch(()=>{});prSub();prPing()});
+setInterval(prPing,40000);setInterval(prRender,15000);setInterval(prSub,1800000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')prPing()});
+addEventListener('pagehide',()=>{deleteDoc(doc(db,'presence',prKey())).catch(()=>{})});
 </script>
 </body>
 </html>
