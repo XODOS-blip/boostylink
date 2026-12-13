@@ -364,6 +364,21 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
 .bot-in button{width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(110deg,#087cff,#0060dc);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
 .bot-in button .ic{width:18px;height:18px}
 @media(max-width:430px){.tri-n b{font-size:14px}.tri{height:208px}}
+
+/* ===== Key de Delta ===== */
+#deltaBox{max-width:560px;margin:18px auto 0}
+#deltaBox .c{text-align:center;box-shadow:0 0 18px rgba(0,145,255,.12)}
+#deltaBox .b{background:linear-gradient(110deg,#087cff,#0060dc);color:#fff;border-radius:30px;font-weight:700}
+#deltaBox .b.g{background:rgba(0,20,45,.65);border:1px solid var(--blue-2)}
+#deltaBox .b.r{background:var(--rd)}
+#deltaBox input{background:rgba(0,12,28,.8);border:1px solid var(--bd);color:#fff;border-radius:12px}
+.dls{text-align:left;max-width:380px;margin:6px auto 12px;padding-left:20px;color:var(--muted);font-size:14px}
+.dls li{margin:5px 0}
+.dlr{text-align:left;border-top:1px solid var(--bd);padding:12px 0}
+.dlr a{color:var(--blue-2);word-break:break-all;font-size:13px}
+.dlb{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;margin-left:6px;border:1px solid var(--bd)}
+.dlb.w{color:#facc15;border-color:rgba(250,204,21,.5)}.dlb.d{color:#4ade80;border-color:rgba(74,222,128,.5)}.dlb.n{color:#ff6b6f;border-color:rgba(255,107,111,.5)}
+.dlh{text-align:left;margin:18px 0 4px;font-size:15px;color:var(--blue-2);letter-spacing:.04em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -475,7 +490,7 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
     <section class="content-section" id="soporte" data-page="soporte"><div class="container"><div class="section-heading"><p class="section-kicker">Estamos contigo</p><h2 class="section-title">Soporte</h2><p class="section-copy">Escribenos desde Contacto o entra a tu cuenta y usa Formularios y Mensajes. Te ayudamos con tu cuenta, tu verificacion y tus dudas.</p></div><a class="btn btn-primary" href="#contacto">Ir a contacto <span aria-hidden="true">&rarr;</span></a></div></section>
 
     <section class="content-section" id="tutorial" data-page="tutorial"><div class="container"><div class="section-heading"><p class="section-kicker">Para principiantes</p><h2 class="section-title">Tutorial paso a paso</h2></div><div id="tutBox"></div></div></section>
-    <section class="content-section" id="key" data-page="key"><div class="container"><div class="section-heading"><p class="section-kicker">Cada día una nueva</p><h2 class="section-title">Generar key</h2></div><div id="keyBox"></div></div></section>
+    <section class="content-section" id="key" data-page="key"><div class="container"><div class="section-heading"><p class="section-kicker">Cada día una nueva</p><h2 class="section-title">Generar key</h2></div><div id="keyBox"></div><div id="deltaBox"></div></div></section>
 
     <section class="content-section contact" id="contacto" data-page="contacto">
       <div class="container contact-grid">
@@ -551,6 +566,7 @@ a.b{display:inline-block;text-align:center;text-decoration:none}
     {k:['activos','conectados','online','en linea','quien esta','usuarios'],a:function(){var n=window.blLive;return n?'Ahora mismo hay '+n+' '+(n==1?'persona activa':'personas activas')+' usando la página. Toca el contador de arriba para ver quién es.':'El contador de arriba muestra cuántas personas están usando la página ahora.'}},
     {k:['contacto','soporte','ayuda humana','correo','email','hablar','escribir'],a:'Puedes escribirnos desde la sección Contacto o a soporte.boostylink@gmail.com. Te respondemos por mensaje dentro de la plataforma.'},
     {k:['tutorial','empezar','como empiezo','no entiendo','guia'],a:'En la sección Tutorial tienes la guía paso a paso para usar Boostylink.'},
+    {k:['delta','link de delta','key de delta'],a:'Abre Delta, toca para obtener tu key y copia el link que te da. Pégalo en Generar key, en el cuadro Key de Delta, y toca Enviar link a soporte. Cuando soporte responda, tu key aparece en ese mismo cuadro.'},
     {k:['hola','buenas','buenos dias','buenas tardes'],a:'Hola, dime en qué necesitas ayuda.'}
   ];
   var CHIPS=['No me sale la key','Cómo genero mi key','Iniciar sesión','Verificar mi cuenta','Contactar soporte'];
@@ -648,7 +664,7 @@ import{getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,addDoc,col
 const app=initializeApp({apiKey:"AIzaSyCLCl9RYU81vYe6TU2FjHPJgdzN5Dt71U4",authDomain:"arriba-mods-studio.firebaseapp.com",projectId:"arriba-mods-studio",storageBucket:"arriba-mods-studio.firebasestorage.app",messagingSenderId:"476594199521",appId:"1:476594199521:web:d201fb0427e9e87b96d0a0"});
 const auth=getAuth(app),db=getFirestore(app),OWNER='PqNpaALNiyVqtoavu7yVdKQjZ5L2';let pendName='';let ck={};try{ck=JSON.parse(localStorage.getItem('blck')||'{}')}catch(e){}
 const BADGE='<svg class="bd" width="18" height="18" viewBox="0 0 24 24"><path fill="#1d9bf0" d="M12 1l2.6 2 3.2-.2 1.1 3 2.7 1.8-1 3.1 1 3.1-2.7 1.8-1.1 3-3.2-.2L12 23l-2.6-2-3.2.2-1.1-3L2.4 16.4l1-3.1-1-3.1 2.7-1.8 1.1-3 3.2.2z"/><path d="M7.5 12.3l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const PERMS=[['ban','Bloquear cuentas'],['msg','Enviar mensajes'],['forms','Revisar formularios'],['verify','Dar verificado'],['post','Publicar'],['keys','Subir keys'],['pwd','Enviar cambio de contraseña']];const PUESTOS=['Trabajador','Gerente','Subgerente','Supervisor','Vendedor','Soporte','Moderador'];
+const PERMS=[['ban','Bloquear cuentas'],['msg','Enviar mensajes'],['forms','Revisar formularios'],['verify','Dar verificado'],['post','Publicar'],['keys','Subir keys'],['pwd','Enviar cambio de contraseña'],['delta','Dar keys de Delta']];const PUESTOS=['Trabajador','Gerente','Subgerente','Supervisor','Vendedor','Soporte','Moderador'];
 const allP=()=>Object.fromEntries(PERMS.map(p=>[p[0],true]));
 let S={me:null,users:[],posts:[],reqs:[],msgs:[],ready:false},view='dash',tab='users',mn=false,act=null,photo=null,err='',key='',subs=[],lsub=[];
 const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -677,6 +693,7 @@ function lists(){const m=S.me,k=m.role+JSON.stringify(m.perms||{});if(k==key)ret
  if(isSt())lsub.push(snap(collection(db,'anuncios'),'ads',(a,b)=>b.at-a.at));
  if(A())lsub.push(snap(collection(db,'contactos'),'cts',(a,b)=>b.at-a.at));
  if(isSt())lsub.push(snap(A()?collection(db,'pagos'):query(collection(db,'pagos'),where('uid','==',S.me.id)),'pays',(a,b)=>b.at-a.at));
+ lsub.push(can('delta')?snap(collection(db,'deltas'),'dl'):snap(query(collection(db,'deltas'),where('uid','==',m.id)),'dl'));
  lsub.push(can('forms')?snap(collection(db,'reqs'),'reqs'):snap(query(collection(db,'reqs'),where('uid','==',m.id)),'reqs'))}
 function draw(){kgDraw();if(!S.ready)return R('<p class="mu">Cargando…</p>');const m=S.me;
  let h='<div class="nav">'+(m&&!m.banned?'<button class="ham" onclick="menu()"><i></i><i></i><i></i></button>':'')+'<b class="f1" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase">Boostylink</b>'+(m?'<button class="b g s" onclick="out()">Salir</button>':'')+'</div>';
@@ -816,7 +833,7 @@ function kgResult(x,exp){
  if(!x.key)return `<div class="c kc"><div class="kic">${IC('clock')}</div><h2>Aún no hay key ${KG.ios?'para iPhone ':''}de hoy</h2><p class="mu">Vuelve más tarde, el equipo la sube pronto.</p></div>`;
  if(exp)return `<div class="c kc"><div class="kic bad">${IC('clock')}</div><h2>Esta key ya expiró</h2><p class="mu">Espera a que el equipo suba una nueva.</p></div>`;
  return `<div class="c kc"><div class="kic ok">${IC('check')}</div><h2>${KG.ios?'Tu key para iPhone':'Tu key de hoy'}</h2><input class="keyv" id="kv" readonly value="${esc(x.key)}"><button class="b cpd" onclick="kgCopy(this)">Copiar</button><p class="mu">Cuando expire, el equipo subirá una nueva.</p></div>`}
-function kgDraw(){tutDraw();const E=document.getElementById('keyBox');if(!E)return;const m=S.me;
+function kgDraw(){tutDraw();dlDraw();const E=document.getElementById('keyBox');if(!E)return;const m=S.me;
  window.blCtx={logged:!!m,step:KG.step};
  if(m&&KG.uid!=m.id){KG.uid=m.id;KG.step=0}
  const x=kgData(),exp=!!(x.key&&expOf(x)<Date.now()),ch=KG.cfg.channel||(KG.fb&&KG.fb.channel)||'',sg=[m&&m.id,m&&m.banned,KG.step,x.key,x.name,x.photo,x.at,x.hrs,KG.model,KG.ld,ch,exp].join('|');
@@ -856,6 +873,41 @@ const KW={tutN:d=>{tI=Math.max(0,Math.min(TUT.length-1,tI+d));tutDraw()},
  kDel:(d,p)=>confirm('¿Borrar la key '+(p=='ios'?'de iPhone ':'')+'de '+d+'?')&&run(()=>updateDoc(doc(db,'keys',d),p=='ios'?{ios:deleteField(),iosHrs:deleteField(),iosAt:deleteField(),iosBy:deleteField(),iosByName:deleteField(),iosByPhoto:deleteField()}:{key:deleteField(),hrs:deleteField(),at:deleteField(),by:deleteField(),byName:deleteField(),byPhoto:deleteField()})),
  kCh:()=>run(()=>setDoc(doc(db,'config','keygen'),{channel:kc.value.trim(),at:Date.now()}))};
 Object.assign(window,KW);
+
+// ---- Key de Delta: el usuario pega el link de Delta y soporte le da la key ----
+let DL={sig:''};
+const dlDate=a=>new Date(a).toLocaleString('es',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function dlDraw(){const E=document.getElementById('deltaBox');if(!E)return;const m=S.me;
+  const L=(S.dl||[]).slice().sort((a,b)=>b.at-a.at),staff=!!(m&&!m.banned&&can('delta'));
+  const sg=JSON.stringify([m&&m.id,m&&m.banned,staff,L.map(r=>[r.id,r.st,r.key,r.link,r.at])]);
+  if(sg==DL.sig)return;DL.sig=sg;
+  const keep={};E.querySelectorAll('input').forEach(i=>{if(i.id)keep[i.id]=i.value});
+  if(!m){E.innerHTML='<div class="c kc"><div class="kic">'+IC('key')+'</div><h2>Key de Delta</h2><p class="mu">Inicia sesión para pedir tu key de Delta.</p><button class="b" onclick="login()">Iniciar sesión con Google</button></div>';return}
+  if(m.banned){E.innerHTML='';return}
+  const mine=L.filter(r=>r.uid==m.id),pend=mine.some(r=>r.st=='pending');
+  let h='<div class="c kc"><div class="kic">'+IC('key')+'</div><h2>Key de Delta</h2><ol class="dls"><li>Abre Delta y toca para obtener tu key. Delta te da un link.</li><li>Copia ese link y pégalo aquí abajo.</li><li>Soporte lo revisa y te da tu key en esta misma pantalla.</li></ol>';
+  h+=pend?'<p class="mu">Ya tienes una solicitud en espera. Cuando soporte responda, tu key aparece aquí.</p>':'<input id="dlL" placeholder="Pega aquí el link de Delta" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="b" onclick="dlSend()">Enviar link a soporte</button><p id="dlE" class="kerr" role="alert"></p>';
+  if(mine.length)h+='<h3 class="dlh">Tus solicitudes</h3>'+mine.slice(0,5).map(r=>{
+    const b=r.st=='done'?'<span class="dlb d">Key lista</span>':r.st=='no'?'<span class="dlb n">Rechazada</span>':'<span class="dlb w">En espera</span>';
+    let x='';
+    if(r.st=='done')x='<input class="keyv" id="dv_'+esc(r.id)+'" readonly value="'+esc(r.key)+'"><button class="b cpd" onclick="dlCopy(\''+esc(r.id)+'\',this)">Copiar</button><p class="mu" style="margin:6px 0 0">Atendida por '+esc(r.byName||'soporte')+'</p>';
+    else if(r.st=='no')x='<p class="mu" style="margin:6px 0 0">Soporte no pudo usar ese link. Pega uno nuevo desde Delta.</p>';
+    if(r.st!='done')x+='<button class="b g s" onclick="dlDel(\''+esc(r.id)+'\')">Quitar</button>';
+    return '<div class="dlr"><span class="mu">'+dlDate(r.at)+'</span>'+b+x+'</div>'}).join('');
+  h+='</div>';
+  if(staff){const pe=L.filter(r=>r.st=='pending'),dn=L.filter(r=>r.st!='pending').slice(0,5);
+    h+='<div class="c"><h2>Atención de keys Delta</h2><p class="mu">Pendientes: '+pe.length+'</p>'+(pe.length?pe.map(r=>'<div class="dlr"><b>'+esc(r.name)+'</b> <span class="mu">'+dlDate(r.at)+'</span><br>'+(/^https?:\/\//.test(r.link)?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener noreferrer">'+esc(r.link)+'</a>':esc(r.link))+'<input id="dk_'+esc(r.id)+'" placeholder="Escribe la key que le das" autocomplete="off"><button class="b" onclick="dlGive(\''+esc(r.id)+'\')">Enviar key</button><button class="b r s" onclick="dlNo(\''+esc(r.id)+'\')">Rechazar</button></div>').join(''):'<p class="mu">No hay solicitudes pendientes.</p>')
+    +(dn.length?'<h3 class="dlh">Atendidas</h3>'+dn.map(r=>'<div class="dlr"><b>'+esc(r.name)+'</b> <span class="dlb '+(r.st=='done'?'d':'n')+'">'+(r.st=='done'?'Entregada':'Rechazada')+'</span><div class="mu">Por '+esc(r.byName||'-')+'</div>'+(A()?'<button class="b g s" onclick="dlDel(\''+esc(r.id)+'\')">Borrar</button>':'')+'</div>').join(''):'')+'</div>'}
+  E.innerHTML=h;for(const k in keep){const e=document.getElementById(k);if(e&&k.indexOf('dv_')!=0)e.value=keep[k]}}
+const DW={
+  dlSend:()=>{const i=document.getElementById('dlL'),e=document.getElementById('dlE'),v=i?i.value.trim():'';if(!/^https?:\/\/\S+$/.test(v)||v.length>600){if(e)e.textContent='Pega el link completo que te dio Delta (empieza con https://).';window.blBot&&blBot.tip('delta','¿Te ayudo con el link de Delta?','Abre Delta, toca para obtener tu key y copia el link que te muestra. Pégalo en el cuadro de Key de Delta y toca Enviar link a soporte.');return}
+    const ph=S.me.photo&&/^https?:/.test(S.me.photo)&&String(S.me.photo).length<=500?S.me.photo:'';
+    run(async()=>{await addDoc(collection(db,'deltas'),{uid:S.me.id,name:S.me.name,photo:ph,link:v,st:'pending',at:Date.now()});if(i)i.value='';alert('Link enviado. Soporte te dará la key aquí mismo.')})},
+  dlGive:id=>{const i=document.getElementById('dk_'+id),k=i?i.value.trim():'';if(!k)return alert('Escribe la key que le vas a dar');if(k.length>300)return alert('La key es demasiado larga');run(()=>updateDoc(doc(db,'deltas',id),{st:'done',key:k,by:S.me.id,byName:S.me.name,doneAt:Date.now()}))},
+  dlNo:id=>confirm('¿Rechazar esta solicitud?')&&run(()=>updateDoc(doc(db,'deltas',id),{st:'no',key:'',by:S.me.id,byName:S.me.name,doneAt:Date.now()})),
+  dlDel:id=>run(()=>deleteDoc(doc(db,'deltas',id))),
+  dlCopy:(id,b)=>{const e=document.getElementById('dv_'+id);if(!e)return;const done=()=>{const t=b.textContent;b.textContent='Copiado';setTimeout(()=>{b.textContent=t},1600)};const fb=()=>{e.focus();e.select();try{e.setSelectionRange(0,99999)}catch(x){}let ok=false;try{ok=document.execCommand('copy')}catch(x){}if(ok)done()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e.value).then(done,fb):fb()}};
+Object.assign(window,DW);
 
 // ---- Usuarios activos (presencia en tiempo real) ----
 const PR={docs:[],ok:false,w:false,unsub:null,user:null};
